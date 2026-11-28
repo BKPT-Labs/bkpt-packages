@@ -13,12 +13,22 @@
   ],
   "inputs": {
     "architecture": {
-      "path": "graph.json",
+      "path": "composed/graph.json",
       "sha256": "85e7468de3f545e92c8b7066d8525d807649db5d903fa0a8fd2dfa7c3ac7dcc6"
     },
     "architecture_review": {
-      "path": "graph.review.json",
+      "path": "composed/graph.review.json",
       "sha256": "1872b11b08742d92336417441d846a07872d9fba4d7654faaf3bb19d6eeab3f3"
+    },
+    "physical_chip": {
+      "path": "graph.json",
+      "sha256": "d557fd5bca0361da712ca37f126fc2f52939f6eb9c958239abd02ca01ca9ca18"
+    },
+    "physical_boards": {
+      "NUCLEO-C542RC": {
+        "path": "boards/nucleo-c542rc.physical.json",
+        "sha256": "63529935959447d7286a4427153cf682f855343ebd7ea2b057a3bc7943746d52"
+      }
     },
     "devices": {
       "path": "imports/devices.json",
@@ -31,6 +41,10 @@
     "knowledge": {
       "path": "catalog/stm32c5.json",
       "sha256": "7fef6ac733ccc13e3c02c3cbedf94ad69acfd0a7c0fb8f846519b77052aee194"
+    },
+    "physical_inventory": {
+      "path": "imports/device-inventory.json",
+      "sha256": "46dfbd2529498d766530b298e1f9f63dc2337518a2694a9199099f8d9d77cdc4"
     }
   },
   "source_inputs": "source-inputs.json",
@@ -59,6 +73,6 @@
   },
   "provenance": {
     "firmware_source_git": "9791fa3cb49b9c6db78aa46e1f330dd71d54a742",
-    "review": "graph.review.json"
+    "review": "composed/graph.review.json"
   }
 }

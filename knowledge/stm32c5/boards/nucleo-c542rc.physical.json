@@ -1,0 +1,8779 @@
+{
+  "schema": "bkpt.physical-board/1",
+  "board": "NUCLEO-C542RC",
+  "pcb": "MB2213",
+  "revision": "B02",
+  "device": {
+    "device_reference": "U1",
+    "part": "STM32C542RCT6",
+    "package": "LQFP64",
+    "placement": {
+      "source": {
+        "id": "board-bom",
+        "path": "firmware/sources/st/c5/pack-2.1.0/bom.json",
+        "revision": "2.1.0",
+        "sha256": "7479e55a938029db974a03783d0038adc562a57156b6b94af9c1e99b37564ccd"
+      },
+      "lines": [
+        181,
+        181
+      ]
+    }
+  },
+  "source": {
+    "id": "board-nets",
+    "path": "firmware/sources/st/c5/pack-2.1.0/netlist.json",
+    "revision": "2.1.0",
+    "sha256": "306569a5507e699c2732908ff76260ffd13c56b9f132a01707fa833aaea60a80"
+  },
+  "nets": [
+    {
+      "id": 0,
+      "name": "VREFP",
+      "lines": [
+        8,
+        19
+      ],
+      "contacts": [
+        {
+          "reference": "C12",
+          "pin": "1",
+          "lines": [
+            12,
+            12
+          ]
+        },
+        {
+          "reference": "C16",
+          "pin": "2",
+          "lines": [
+            13,
+            13
+          ]
+        },
+        {
+          "reference": "C17",
+          "pin": "2",
+          "lines": [
+            14,
+            14
+          ]
+        },
+        {
+          "reference": "R17",
+          "pin": "2",
+          "lines": [
+            15,
+            15
+          ]
+        },
+        {
+          "reference": "SB13",
+          "pin": "2",
+          "lines": [
+            16,
+            16
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "13",
+          "lines": [
+            17,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "VIN",
+      "lines": [
+        20,
+        30
+      ],
+      "contacts": [
+        {
+          "reference": "C3",
+          "pin": "2",
+          "lines": [
+            24,
+            24
+          ]
+        },
+        {
+          "reference": "CN6",
+          "pin": "8",
+          "lines": [
+            25,
+            25
+          ]
+        },
+        {
+          "reference": "CN7",
+          "pin": "24",
+          "lines": [
+            26,
+            26
+          ]
+        },
+        {
+          "reference": "JP2",
+          "pin": "3",
+          "lines": [
+            27,
+            27
+          ]
+        },
+        {
+          "reference": "U5",
+          "pin": "3",
+          "lines": [
+            28,
+            28
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "VDD_MCU",
+      "lines": [
+        31,
+        49
+      ],
+      "contacts": [
+        {
+          "reference": "C8",
+          "pin": "2",
+          "lines": [
+            35,
+            35
+          ]
+        },
+        {
+          "reference": "C9",
+          "pin": "2",
+          "lines": [
+            36,
+            36
+          ]
+        },
+        {
+          "reference": "C10",
+          "pin": "2",
+          "lines": [
+            37,
+            37
+          ]
+        },
+        {
+          "reference": "C14",
+          "pin": "2",
+          "lines": [
+            38,
+            38
+          ]
+        },
+        {
+          "reference": "C15",
+          "pin": "2",
+          "lines": [
+            39,
+            39
+          ]
+        },
+        {
+          "reference": "JP5",
+          "pin": "2",
+          "lines": [
+            40,
+            40
+          ]
+        },
+        {
+          "reference": "R17",
+          "pin": "1",
+          "lines": [
+            41,
+            41
+          ]
+        },
+        {
+          "reference": "R32",
+          "pin": "1",
+          "lines": [
+            42,
+            42
+          ]
+        },
+        {
+          "reference": "R34",
+          "pin": "2",
+          "lines": [
+            43,
+            43
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "19",
+          "lines": [
+            44,
+            44
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "32",
+          "lines": [
+            45,
+            45
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "48",
+          "lines": [
+            46,
+            46
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "64",
+          "lines": [
+            47,
+            47
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "VBUSC",
+      "lines": [
+        50,
+        64
+      ],
+      "contacts": [
+        {
+          "reference": "C26",
+          "pin": "1",
+          "lines": [
+            54,
+            54
+          ]
+        },
+        {
+          "reference": "CN13",
+          "pin": "A4",
+          "lines": [
+            55,
+            55
+          ]
+        },
+        {
+          "reference": "CN13",
+          "pin": "A9",
+          "lines": [
+            56,
+            56
+          ]
+        },
+        {
+          "reference": "CN13",
+          "pin": "B4",
+          "lines": [
+            57,
+            57
+          ]
+        },
+        {
+          "reference": "CN13",
+          "pin": "B9",
+          "lines": [
+            58,
+            58
+          ]
+        },
+        {
+          "reference": "SB51",
+          "pin": "2",
+          "lines": [
+            59,
+            59
+          ]
+        },
+        {
+          "reference": "U8",
+          "pin": "7",
+          "lines": [
+            60,
+            60
+          ]
+        },
+        {
+          "reference": "U8",
+          "pin": "8",
+          "lines": [
+            61,
+            61
+          ]
+        },
+        {
+          "reference": "U21",
+          "pin": "1",
+          "lines": [
+            62,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "VBUS_STLK",
+      "lines": [
+        65,
+        82
+      ],
+      "contacts": [
+        {
+          "reference": "C27",
+          "pin": "1",
+          "lines": [
+            69,
+            69
+          ]
+        },
+        {
+          "reference": "C37",
+          "pin": "2",
+          "lines": [
+            70,
+            70
+          ]
+        },
+        {
+          "reference": "C40",
+          "pin": "2",
+          "lines": [
+            71,
+            71
+          ]
+        },
+        {
+          "reference": "CN1",
+          "pin": "A4",
+          "lines": [
+            72,
+            72
+          ]
+        },
+        {
+          "reference": "CN1",
+          "pin": "A9",
+          "lines": [
+            73,
+            73
+          ]
+        },
+        {
+          "reference": "CN1",
+          "pin": "B4",
+          "lines": [
+            74,
+            74
+          ]
+        },
+        {
+          "reference": "CN1",
+          "pin": "B9",
+          "lines": [
+            75,
+            75
+          ]
+        },
+        {
+          "reference": "D1",
+          "pin": "1",
+          "lines": [
+            76,
+            76
+          ]
+        },
+        {
+          "reference": "U14",
+          "pin": "1",
+          "lines": [
+            77,
+            77
+          ]
+        },
+        {
+          "reference": "U16",
+          "pin": "3",
+          "lines": [
+            78,
+            78
+          ]
+        },
+        {
+          "reference": "U16",
+          "pin": "4",
+          "lines": [
+            79,
+            79
+          ]
+        },
+        {
+          "reference": "U17",
+          "pin": "5",
+          "lines": [
+            80,
+            80
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "VBUS_DETECT",
+      "lines": [
+        83,
+        92
+      ],
+      "contacts": [
+        {
+          "reference": "C22",
+          "pin": "2",
+          "lines": [
+            87,
+            87
+          ]
+        },
+        {
+          "reference": "R21",
+          "pin": "1",
+          "lines": [
+            88,
+            88
+          ]
+        },
+        {
+          "reference": "R22",
+          "pin": "2",
+          "lines": [
+            89,
+            89
+          ]
+        },
+        {
+          "reference": "SB33",
+          "pin": "1",
+          "lines": [
+            90,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "VBAT_LIN",
+      "lines": [
+        93,
+        103
+      ],
+      "contacts": [
+        {
+          "reference": "C64",
+          "pin": "1",
+          "lines": [
+            97,
+            97
+          ]
+        },
+        {
+          "reference": "CN11",
+          "pin": "2",
+          "lines": [
+            98,
+            98
+          ]
+        },
+        {
+          "reference": "D3",
+          "pin": "1",
+          "lines": [
+            99,
+            99
+          ]
+        },
+        {
+          "reference": "JP2",
+          "pin": "2",
+          "lines": [
+            100,
+            100
+          ]
+        },
+        {
+          "reference": "U23",
+          "pin": "7",
+          "lines": [
+            101,
+            101
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "VBAT",
+      "lines": [
+        104,
+        113
+      ],
+      "contacts": [
+        {
+          "reference": "C41",
+          "pin": "2",
+          "lines": [
+            108,
+            108
+          ]
+        },
+        {
+          "reference": "CN7",
+          "pin": "33",
+          "lines": [
+            109,
+            109
+          ]
+        },
+        {
+          "reference": "R32",
+          "pin": "2",
+          "lines": [
+            110,
+            110
+          ]
+        },
+        {
+          "reference": "SB44",
+          "pin": "1",
+          "lines": [
+            111,
+            111
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "USB_FS_P",
+      "lines": [
+        114,
+        122
+      ],
+      "contacts": [
+        {
+          "reference": "SB25",
+          "pin": "2",
+          "lines": [
+            118,
+            118
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "45",
+          "lines": [
+            119,
+            119
+          ]
+        },
+        {
+          "reference": "U12",
+          "pin": "6",
+          "lines": [
+            120,
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "USB_FS_N",
+      "lines": [
+        123,
+        131
+      ],
+      "contacts": [
+        {
+          "reference": "SB23",
+          "pin": "2",
+          "lines": [
+            127,
+            127
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "44",
+          "lines": [
+            128,
+            128
+          ]
+        },
+        {
+          "reference": "U12",
+          "pin": "5",
+          "lines": [
+            129,
+            129
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "USB_FS_CN_P",
+      "lines": [
+        132,
+        140
+      ],
+      "contacts": [
+        {
+          "reference": "CN13",
+          "pin": "A6",
+          "lines": [
+            136,
+            136
+          ]
+        },
+        {
+          "reference": "CN13",
+          "pin": "B6",
+          "lines": [
+            137,
+            137
+          ]
+        },
+        {
+          "reference": "U12",
+          "pin": "1",
+          "lines": [
+            138,
+            138
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "USB_FS_CN_N",
+      "lines": [
+        141,
+        149
+      ],
+      "contacts": [
+        {
+          "reference": "CN13",
+          "pin": "A7",
+          "lines": [
+            145,
+            145
+          ]
+        },
+        {
+          "reference": "CN13",
+          "pin": "B7",
+          "lines": [
+            146,
+            146
+          ]
+        },
+        {
+          "reference": "U12",
+          "pin": "2",
+          "lines": [
+            147,
+            147
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "T_VCC_AIN",
+      "lines": [
+        150,
+        158
+      ],
+      "contacts": [
+        {
+          "reference": "R58",
+          "pin": "1",
+          "lines": [
+            154,
+            154
+          ]
+        },
+        {
+          "reference": "R59",
+          "pin": "1",
+          "lines": [
+            155,
+            155
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "N3",
+          "lines": [
+            156,
+            156
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "T_SWO",
+      "lines": [
+        159,
+        167
+      ],
+      "contacts": [
+        {
+          "reference": "R49",
+          "pin": "1",
+          "lines": [
+            163,
+            163
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "A6",
+          "lines": [
+            164,
+            164
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "D12",
+          "lines": [
+            165,
+            165
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "T_SWDIO",
+      "lines": [
+        168,
+        176
+      ],
+      "contacts": [
+        {
+          "reference": "R48",
+          "pin": "1",
+          "lines": [
+            172,
+            172
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "L2",
+          "lines": [
+            173,
+            173
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "N12",
+          "lines": [
+            174,
+            174
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "T_SWCLK",
+      "lines": [
+        177,
+        186
+      ],
+      "contacts": [
+        {
+          "reference": "R50",
+          "pin": "1",
+          "lines": [
+            181,
+            181
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "A10",
+          "lines": [
+            182,
+            182
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "M6",
+          "lines": [
+            183,
+            183
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "M11",
+          "lines": [
+            184,
+            184
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "T_PWR_SEL2",
+      "lines": [
+        187,
+        194
+      ],
+      "contacts": [
+        {
+          "reference": "R65",
+          "pin": "2",
+          "lines": [
+            191,
+            191
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "C11",
+          "lines": [
+            192,
+            192
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "T_PWR_SEL1",
+      "lines": [
+        195,
+        202
+      ],
+      "contacts": [
+        {
+          "reference": "R64",
+          "pin": "2",
+          "lines": [
+            199,
+            199
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "D10",
+          "lines": [
+            200,
+            200
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "T_PWR_LED",
+      "lines": [
+        203,
+        211
+      ],
+      "contacts": [
+        {
+          "reference": "R68",
+          "pin": "2",
+          "lines": [
+            207,
+            207
+          ]
+        },
+        {
+          "reference": "R69",
+          "pin": "2",
+          "lines": [
+            208,
+            208
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "H15",
+          "lines": [
+            209,
+            209
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "T_PWR_INT",
+      "lines": [
+        212,
+        223
+      ],
+      "contacts": [
+        {
+          "reference": "C36",
+          "pin": "1",
+          "lines": [
+            216,
+            216
+          ]
+        },
+        {
+          "reference": "R62",
+          "pin": "2",
+          "lines": [
+            217,
+            217
+          ]
+        },
+        {
+          "reference": "R63",
+          "pin": "2",
+          "lines": [
+            218,
+            218
+          ]
+        },
+        {
+          "reference": "R71",
+          "pin": "2",
+          "lines": [
+            219,
+            219
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "J2",
+          "lines": [
+            220,
+            220
+          ]
+        },
+        {
+          "reference": "U17",
+          "pin": "3",
+          "lines": [
+            221,
+            221
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "T_PWR_EXT",
+      "lines": [
+        224,
+        232
+      ],
+      "contacts": [
+        {
+          "reference": "R54",
+          "pin": "1",
+          "lines": [
+            228,
+            228
+          ]
+        },
+        {
+          "reference": "R55",
+          "pin": "1",
+          "lines": [
+            229,
+            229
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "R4",
+          "lines": [
+            230,
+            230
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "T_PWR_EN",
+      "lines": [
+        233,
+        243
+      ],
+      "contacts": [
+        {
+          "reference": "R37",
+          "pin": "2",
+          "lines": [
+            237,
+            237
+          ]
+        },
+        {
+          "reference": "R67",
+          "pin": "2",
+          "lines": [
+            238,
+            238
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "R5",
+          "lines": [
+            239,
+            239
+          ]
+        },
+        {
+          "reference": "U16",
+          "pin": "2",
+          "lines": [
+            240,
+            240
+          ]
+        },
+        {
+          "reference": "U17",
+          "pin": "4",
+          "lines": [
+            241,
+            241
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "T_JTDI",
+      "lines": [
+        244,
+        251
+      ],
+      "contacts": [
+        {
+          "reference": "R51",
+          "pin": "1",
+          "lines": [
+            248,
+            248
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "L3",
+          "lines": [
+            249,
+            249
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "STLK_VCP_TX",
+      "lines": [
+        252,
+        259
+      ],
+      "contacts": [
+        {
+          "reference": "R53",
+          "pin": "1",
+          "lines": [
+            256,
+            256
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "A7",
+          "lines": [
+            257,
+            257
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "STLK_VCP_RX",
+      "lines": [
+        260,
+        267
+      ],
+      "contacts": [
+        {
+          "reference": "R52",
+          "pin": "1",
+          "lines": [
+            264,
+            264
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "C10",
+          "lines": [
+            265,
+            265
+          ]
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "STLK_USB_P",
+      "lines": [
+        268,
+        275
+      ],
+      "contacts": [
+        {
+          "reference": "U13",
+          "pin": "R15",
+          "lines": [
+            272,
+            272
+          ]
+        },
+        {
+          "reference": "U15",
+          "pin": "6",
+          "lines": [
+            273,
+            273
+          ]
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "STLK_USB_N",
+      "lines": [
+        276,
+        283
+      ],
+      "contacts": [
+        {
+          "reference": "U13",
+          "pin": "R14",
+          "lines": [
+            280,
+            280
+          ]
+        },
+        {
+          "reference": "U15",
+          "pin": "5",
+          "lines": [
+            281,
+            281
+          ]
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "STLK_USB_CN_P",
+      "lines": [
+        284,
+        292
+      ],
+      "contacts": [
+        {
+          "reference": "CN1",
+          "pin": "A6",
+          "lines": [
+            288,
+            288
+          ]
+        },
+        {
+          "reference": "CN1",
+          "pin": "B6",
+          "lines": [
+            289,
+            289
+          ]
+        },
+        {
+          "reference": "U15",
+          "pin": "1",
+          "lines": [
+            290,
+            290
+          ]
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "STLK_USB_CN_N",
+      "lines": [
+        293,
+        301
+      ],
+      "contacts": [
+        {
+          "reference": "CN1",
+          "pin": "A7",
+          "lines": [
+            297,
+            297
+          ]
+        },
+        {
+          "reference": "CN1",
+          "pin": "B7",
+          "lines": [
+            298,
+            298
+          ]
+        },
+        {
+          "reference": "U15",
+          "pin": "2",
+          "lines": [
+            299,
+            299
+          ]
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "STLK_UCPD_CC2_C",
+      "lines": [
+        302,
+        310
+      ],
+      "contacts": [
+        {
+          "reference": "C30",
+          "pin": "1",
+          "lines": [
+            306,
+            306
+          ]
+        },
+        {
+          "reference": "R46",
+          "pin": "1",
+          "lines": [
+            307,
+            307
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "N5",
+          "lines": [
+            308,
+            308
+          ]
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "STLK_UCPD_CC1_C",
+      "lines": [
+        311,
+        319
+      ],
+      "contacts": [
+        {
+          "reference": "C29",
+          "pin": "1",
+          "lines": [
+            315,
+            315
+          ]
+        },
+        {
+          "reference": "R45",
+          "pin": "1",
+          "lines": [
+            316,
+            316
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "M5",
+          "lines": [
+            317,
+            317
+          ]
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "STLK_SWDIO",
+      "lines": [
+        320,
+        327
+      ],
+      "contacts": [
+        {
+          "reference": "CN17",
+          "pin": "4",
+          "lines": [
+            324,
+            324
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "A15",
+          "lines": [
+            325,
+            325
+          ]
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "name": "STLK_SWCLK",
+      "lines": [
+        328,
+        335
+      ],
+      "contacts": [
+        {
+          "reference": "CN17",
+          "pin": "2",
+          "lines": [
+            332,
+            332
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "A14",
+          "lines": [
+            333,
+            333
+          ]
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": "STLK_OSC_OUT",
+      "lines": [
+        336,
+        344
+      ],
+      "contacts": [
+        {
+          "reference": "C32",
+          "pin": "1",
+          "lines": [
+            340,
+            340
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "H1",
+          "lines": [
+            341,
+            341
+          ]
+        },
+        {
+          "reference": "X1",
+          "pin": "3",
+          "lines": [
+            342,
+            342
+          ]
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "name": "STLK_OSC_IN",
+      "lines": [
+        345,
+        353
+      ],
+      "contacts": [
+        {
+          "reference": "C31",
+          "pin": "2",
+          "lines": [
+            349,
+            349
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "G1",
+          "lines": [
+            350,
+            350
+          ]
+        },
+        {
+          "reference": "X1",
+          "pin": "1",
+          "lines": [
+            351,
+            351
+          ]
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "name": "STLK_NRST",
+      "lines": [
+        354,
+        362
+      ],
+      "contacts": [
+        {
+          "reference": "C33",
+          "pin": "2",
+          "lines": [
+            358,
+            358
+          ]
+        },
+        {
+          "reference": "JP3",
+          "pin": "1",
+          "lines": [
+            359,
+            359
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "J1",
+          "lines": [
+            360,
+            360
+          ]
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "name": "STLK_LED",
+      "lines": [
+        363,
+        371
+      ],
+      "contacts": [
+        {
+          "reference": "R70",
+          "pin": "2",
+          "lines": [
+            367,
+            367
+          ]
+        },
+        {
+          "reference": "R72",
+          "pin": "1",
+          "lines": [
+            368,
+            368
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "D15",
+          "lines": [
+            369,
+            369
+          ]
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "name": "PH2_BOOT0",
+      "lines": [
+        372,
+        380
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "7",
+          "lines": [
+            376,
+            376
+          ]
+        },
+        {
+          "reference": "SB6",
+          "pin": "1",
+          "lines": [
+            377,
+            377
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "60",
+          "lines": [
+            378,
+            378
+          ]
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "name": "PH1",
+      "lines": [
+        381,
+        388
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "31",
+          "lines": [
+            385,
+            385
+          ]
+        },
+        {
+          "reference": "SB4",
+          "pin": "1",
+          "lines": [
+            386,
+            386
+          ]
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "name": "PH0",
+      "lines": [
+        389,
+        396
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "29",
+          "lines": [
+            393,
+            393
+          ]
+        },
+        {
+          "reference": "SB3",
+          "pin": "1",
+          "lines": [
+            394,
+            394
+          ]
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "name": "PE2",
+      "lines": [
+        397,
+        406
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "21",
+          "lines": [
+            401,
+            401
+          ]
+        },
+        {
+          "reference": "SB32",
+          "pin": "2",
+          "lines": [
+            402,
+            402
+          ]
+        },
+        {
+          "reference": "SB44",
+          "pin": "2",
+          "lines": [
+            403,
+            403
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "1",
+          "lines": [
+            404,
+            404
+          ]
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "name": "PD2",
+      "lines": [
+        407,
+        414
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "4",
+          "lines": [
+            411,
+            411
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "54",
+          "lines": [
+            412,
+            412
+          ]
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "name": "PC15",
+      "lines": [
+        415,
+        422
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "27",
+          "lines": [
+            419,
+            419
+          ]
+        },
+        {
+          "reference": "SB2",
+          "pin": "2",
+          "lines": [
+            420,
+            420
+          ]
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "name": "PC14",
+      "lines": [
+        423,
+        430
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "25",
+          "lines": [
+            427,
+            427
+          ]
+        },
+        {
+          "reference": "SB1",
+          "pin": "2",
+          "lines": [
+            428,
+            428
+          ]
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "name": "PC13",
+      "lines": [
+        431,
+        442
+      ],
+      "contacts": [
+        {
+          "reference": "B1",
+          "pin": "1",
+          "lines": [
+            435,
+            435
+          ]
+        },
+        {
+          "reference": "B1",
+          "pin": "2",
+          "lines": [
+            436,
+            436
+          ]
+        },
+        {
+          "reference": "CN7",
+          "pin": "23",
+          "lines": [
+            437,
+            437
+          ]
+        },
+        {
+          "reference": "R13",
+          "pin": "2",
+          "lines": [
+            438,
+            438
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "2",
+          "lines": [
+            439,
+            439
+          ]
+        },
+        {
+          "reference": "U3",
+          "pin": "1",
+          "lines": [
+            440,
+            440
+          ]
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "name": "PC12",
+      "lines": [
+        443,
+        450
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "3",
+          "lines": [
+            447,
+            447
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "53",
+          "lines": [
+            448,
+            448
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "name": "PC11",
+      "lines": [
+        451,
+        458
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "2",
+          "lines": [
+            455,
+            455
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "52",
+          "lines": [
+            456,
+            456
+          ]
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "name": "PC10",
+      "lines": [
+        459,
+        466
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "1",
+          "lines": [
+            463,
+            463
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "51",
+          "lines": [
+            464,
+            464
+          ]
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "name": "PC9",
+      "lines": [
+        467,
+        476
+      ],
+      "contacts": [
+        {
+          "reference": "SB9",
+          "pin": "1",
+          "lines": [
+            471,
+            471
+          ]
+        },
+        {
+          "reference": "SB10",
+          "pin": "1",
+          "lines": [
+            472,
+            472
+          ]
+        },
+        {
+          "reference": "SB11",
+          "pin": "1",
+          "lines": [
+            473,
+            473
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "40",
+          "lines": [
+            474,
+            474
+          ]
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "name": "PC8",
+      "lines": [
+        477,
+        486
+      ],
+      "contacts": [
+        {
+          "reference": "SB19",
+          "pin": "1",
+          "lines": [
+            481,
+            481
+          ]
+        },
+        {
+          "reference": "SB40",
+          "pin": "1",
+          "lines": [
+            482,
+            482
+          ]
+        },
+        {
+          "reference": "SB53",
+          "pin": "1",
+          "lines": [
+            483,
+            483
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "39",
+          "lines": [
+            484,
+            484
+          ]
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "name": "PC7",
+      "lines": [
+        487,
+        495
+      ],
+      "contacts": [
+        {
+          "reference": "SB21",
+          "pin": "1",
+          "lines": [
+            491,
+            491
+          ]
+        },
+        {
+          "reference": "SB41",
+          "pin": "1",
+          "lines": [
+            492,
+            492
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "38",
+          "lines": [
+            493,
+            493
+          ]
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "name": "PC6",
+      "lines": [
+        496,
+        504
+      ],
+      "contacts": [
+        {
+          "reference": "CN5",
+          "pin": "2",
+          "lines": [
+            500,
+            500
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "19",
+          "lines": [
+            501,
+            501
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "37",
+          "lines": [
+            502,
+            502
+          ]
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "name": "PC5",
+      "lines": [
+        505,
+        513
+      ],
+      "contacts": [
+        {
+          "reference": "SB27",
+          "pin": "1",
+          "lines": [
+            509,
+            509
+          ]
+        },
+        {
+          "reference": "SB43",
+          "pin": "1",
+          "lines": [
+            510,
+            510
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "25",
+          "lines": [
+            511,
+            511
+          ]
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "name": "PC4",
+      "lines": [
+        514,
+        522
+      ],
+      "contacts": [
+        {
+          "reference": "CN10",
+          "pin": "34",
+          "lines": [
+            518,
+            518
+          ]
+        },
+        {
+          "reference": "SB33",
+          "pin": "2",
+          "lines": [
+            519,
+            519
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "24",
+          "lines": [
+            520,
+            520
+          ]
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "name": "PC3",
+      "lines": [
+        523,
+        530
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "37",
+          "lines": [
+            527,
+            527
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "11",
+          "lines": [
+            528,
+            528
+          ]
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "name": "PC2",
+      "lines": [
+        531,
+        538
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "35",
+          "lines": [
+            535,
+            535
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "10",
+          "lines": [
+            536,
+            536
+          ]
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "name": "PC1",
+      "lines": [
+        539,
+        547
+      ],
+      "contacts": [
+        {
+          "reference": "SB30",
+          "pin": "1",
+          "lines": [
+            543,
+            543
+          ]
+        },
+        {
+          "reference": "SB47",
+          "pin": "1",
+          "lines": [
+            544,
+            544
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "9",
+          "lines": [
+            545,
+            545
+          ]
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "name": "PC0",
+      "lines": [
+        548,
+        556
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "38",
+          "lines": [
+            552,
+            552
+          ]
+        },
+        {
+          "reference": "CN8",
+          "pin": "6",
+          "lines": [
+            553,
+            553
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "8",
+          "lines": [
+            554,
+            554
+          ]
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "name": "PB15",
+      "lines": [
+        557,
+        565
+      ],
+      "contacts": [
+        {
+          "reference": "CN10",
+          "pin": "26",
+          "lines": [
+            561,
+            561
+          ]
+        },
+        {
+          "reference": "SB49",
+          "pin": "1",
+          "lines": [
+            562,
+            562
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "36",
+          "lines": [
+            563,
+            563
+          ]
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "name": "PB14",
+      "lines": [
+        566,
+        574
+      ],
+      "contacts": [
+        {
+          "reference": "CN10",
+          "pin": "28",
+          "lines": [
+            570,
+            570
+          ]
+        },
+        {
+          "reference": "SB48",
+          "pin": "1",
+          "lines": [
+            571,
+            571
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "35",
+          "lines": [
+            572,
+            572
+          ]
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "name": "PB13",
+      "lines": [
+        575,
+        582
+      ],
+      "contacts": [
+        {
+          "reference": "CN10",
+          "pin": "30",
+          "lines": [
+            579,
+            579
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "34",
+          "lines": [
+            580,
+            580
+          ]
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "name": "PB12",
+      "lines": [
+        583,
+        590
+      ],
+      "contacts": [
+        {
+          "reference": "CN10",
+          "pin": "16",
+          "lines": [
+            587,
+            587
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "33",
+          "lines": [
+            588,
+            588
+          ]
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "name": "PB10",
+      "lines": [
+        591,
+        599
+      ],
+      "contacts": [
+        {
+          "reference": "CN9",
+          "pin": "7",
+          "lines": [
+            595,
+            595
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "25",
+          "lines": [
+            596,
+            596
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "29",
+          "lines": [
+            597,
+            597
+          ]
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "name": "PB9",
+      "lines": [
+        600,
+        610
+      ],
+      "contacts": [
+        {
+          "reference": "C13",
+          "pin": "1",
+          "lines": [
+            604,
+            604
+          ]
+        },
+        {
+          "reference": "R33",
+          "pin": "2",
+          "lines": [
+            605,
+            605
+          ]
+        },
+        {
+          "reference": "SB34",
+          "pin": "2",
+          "lines": [
+            606,
+            606
+          ]
+        },
+        {
+          "reference": "SB35",
+          "pin": "1",
+          "lines": [
+            607,
+            607
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "62",
+          "lines": [
+            608,
+            608
+          ]
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "name": "PB8",
+      "lines": [
+        611,
+        620
+      ],
+      "contacts": [
+        {
+          "reference": "SB36",
+          "pin": "1",
+          "lines": [
+            615,
+            615
+          ]
+        },
+        {
+          "reference": "SB37",
+          "pin": "1",
+          "lines": [
+            616,
+            616
+          ]
+        },
+        {
+          "reference": "SB50",
+          "pin": "1",
+          "lines": [
+            617,
+            617
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "61",
+          "lines": [
+            618,
+            618
+          ]
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "name": "PB7",
+      "lines": [
+        621,
+        629
+      ],
+      "contacts": [
+        {
+          "reference": "CN5",
+          "pin": "9",
+          "lines": [
+            625,
+            625
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "5",
+          "lines": [
+            626,
+            626
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "59",
+          "lines": [
+            627,
+            627
+          ]
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "name": "PB6",
+      "lines": [
+        630,
+        638
+      ],
+      "contacts": [
+        {
+          "reference": "CN5",
+          "pin": "10",
+          "lines": [
+            634,
+            634
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "3",
+          "lines": [
+            635,
+            635
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "58",
+          "lines": [
+            636,
+            636
+          ]
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "name": "PB5",
+      "lines": [
+        639,
+        647
+      ],
+      "contacts": [
+        {
+          "reference": "SB22",
+          "pin": "1",
+          "lines": [
+            643,
+            643
+          ]
+        },
+        {
+          "reference": "SB42",
+          "pin": "1",
+          "lines": [
+            644,
+            644
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "57",
+          "lines": [
+            645,
+            645
+          ]
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "name": "PB4",
+      "lines": [
+        648,
+        656
+      ],
+      "contacts": [
+        {
+          "reference": "CN9",
+          "pin": "6",
+          "lines": [
+            652,
+            652
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "27",
+          "lines": [
+            653,
+            653
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "56",
+          "lines": [
+            654,
+            654
+          ]
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "name": "PB3",
+      "lines": [
+        657,
+        665
+      ],
+      "contacts": [
+        {
+          "reference": "CN9",
+          "pin": "4",
+          "lines": [
+            661,
+            661
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "31",
+          "lines": [
+            662,
+            662
+          ]
+        },
+        {
+          "reference": "SB20",
+          "pin": "2",
+          "lines": [
+            663,
+            663
+          ]
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "name": "PB2",
+      "lines": [
+        666,
+        674
+      ],
+      "contacts": [
+        {
+          "reference": "CN10",
+          "pin": "22",
+          "lines": [
+            670,
+            670
+          ]
+        },
+        {
+          "reference": "SB52",
+          "pin": "1",
+          "lines": [
+            671,
+            671
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "28",
+          "lines": [
+            672,
+            672
+          ]
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "name": "PB1",
+      "lines": [
+        675,
+        683
+      ],
+      "contacts": [
+        {
+          "reference": "SB29",
+          "pin": "1",
+          "lines": [
+            679,
+            679
+          ]
+        },
+        {
+          "reference": "SB45",
+          "pin": "1",
+          "lines": [
+            680,
+            680
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "27",
+          "lines": [
+            681,
+            681
+          ]
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "name": "PB0",
+      "lines": [
+        684,
+        692
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "34",
+          "lines": [
+            688,
+            688
+          ]
+        },
+        {
+          "reference": "CN8",
+          "pin": "4",
+          "lines": [
+            689,
+            689
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "26",
+          "lines": [
+            690,
+            690
+          ]
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "name": "PA15",
+      "lines": [
+        693,
+        700
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "17",
+          "lines": [
+            697,
+            697
+          ]
+        },
+        {
+          "reference": "SB18",
+          "pin": "1",
+          "lines": [
+            698,
+            698
+          ]
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "name": "PA14",
+      "lines": [
+        701,
+        708
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "15",
+          "lines": [
+            705,
+            705
+          ]
+        },
+        {
+          "reference": "SB16",
+          "pin": "1",
+          "lines": [
+            706,
+            706
+          ]
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "name": "PA13",
+      "lines": [
+        709,
+        716
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "13",
+          "lines": [
+            713,
+            713
+          ]
+        },
+        {
+          "reference": "SB14",
+          "pin": "1",
+          "lines": [
+            714,
+            714
+          ]
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "name": "PA12",
+      "lines": [
+        717,
+        724
+      ],
+      "contacts": [
+        {
+          "reference": "CN10",
+          "pin": "12",
+          "lines": [
+            721,
+            721
+          ]
+        },
+        {
+          "reference": "SB25",
+          "pin": "1",
+          "lines": [
+            722,
+            722
+          ]
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "name": "PA11",
+      "lines": [
+        725,
+        732
+      ],
+      "contacts": [
+        {
+          "reference": "CN10",
+          "pin": "14",
+          "lines": [
+            729,
+            729
+          ]
+        },
+        {
+          "reference": "SB23",
+          "pin": "1",
+          "lines": [
+            730,
+            730
+          ]
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "name": "PA10",
+      "lines": [
+        733,
+        741
+      ],
+      "contacts": [
+        {
+          "reference": "SB15",
+          "pin": "1",
+          "lines": [
+            737,
+            737
+          ]
+        },
+        {
+          "reference": "SB38",
+          "pin": "1",
+          "lines": [
+            738,
+            738
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "43",
+          "lines": [
+            739,
+            739
+          ]
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "name": "PA9",
+      "lines": [
+        742,
+        750
+      ],
+      "contacts": [
+        {
+          "reference": "SB17",
+          "pin": "1",
+          "lines": [
+            746,
+            746
+          ]
+        },
+        {
+          "reference": "SB39",
+          "pin": "1",
+          "lines": [
+            747,
+            747
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "42",
+          "lines": [
+            748,
+            748
+          ]
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "name": "PA8",
+      "lines": [
+        751,
+        759
+      ],
+      "contacts": [
+        {
+          "reference": "CN9",
+          "pin": "8",
+          "lines": [
+            755,
+            755
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "23",
+          "lines": [
+            756,
+            756
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "41",
+          "lines": [
+            757,
+            757
+          ]
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "name": "PA7",
+      "lines": [
+        760,
+        768
+      ],
+      "contacts": [
+        {
+          "reference": "CN5",
+          "pin": "4",
+          "lines": [
+            764,
+            764
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "15",
+          "lines": [
+            765,
+            765
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "23",
+          "lines": [
+            766,
+            766
+          ]
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "name": "PA6",
+      "lines": [
+        769,
+        777
+      ],
+      "contacts": [
+        {
+          "reference": "CN5",
+          "pin": "5",
+          "lines": [
+            773,
+            773
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "13",
+          "lines": [
+            774,
+            774
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "22",
+          "lines": [
+            775,
+            775
+          ]
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "name": "PA5",
+      "lines": [
+        778,
+        787
+      ],
+      "contacts": [
+        {
+          "reference": "CN5",
+          "pin": "6",
+          "lines": [
+            782,
+            782
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "11",
+          "lines": [
+            783,
+            783
+          ]
+        },
+        {
+          "reference": "SB8",
+          "pin": "1",
+          "lines": [
+            784,
+            784
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "21",
+          "lines": [
+            785,
+            785
+          ]
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "name": "PA4_ADC_DAC",
+      "lines": [
+        788,
+        795
+      ],
+      "contacts": [
+        {
+          "reference": "SB24",
+          "pin": "2",
+          "lines": [
+            792,
+            792
+          ]
+        },
+        {
+          "reference": "SB28",
+          "pin": "1",
+          "lines": [
+            793,
+            793
+          ]
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "name": "PA4",
+      "lines": [
+        796,
+        804
+      ],
+      "contacts": [
+        {
+          "reference": "SB24",
+          "pin": "1",
+          "lines": [
+            800,
+            800
+          ]
+        },
+        {
+          "reference": "SB46",
+          "pin": "1",
+          "lines": [
+            801,
+            801
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "20",
+          "lines": [
+            802,
+            802
+          ]
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "name": "PA3",
+      "lines": [
+        805,
+        813
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "11",
+          "lines": [
+            809,
+            809
+          ]
+        },
+        {
+          "reference": "SB12",
+          "pin": "1",
+          "lines": [
+            810,
+            810
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "17",
+          "lines": [
+            811,
+            811
+          ]
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "name": "PA2",
+      "lines": [
+        814,
+        822
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "9",
+          "lines": [
+            818,
+            818
+          ]
+        },
+        {
+          "reference": "SB26",
+          "pin": "1",
+          "lines": [
+            819,
+            819
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "16",
+          "lines": [
+            820,
+            820
+          ]
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "name": "PA1",
+      "lines": [
+        823,
+        831
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "30",
+          "lines": [
+            827,
+            827
+          ]
+        },
+        {
+          "reference": "CN8",
+          "pin": "2",
+          "lines": [
+            828,
+            828
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "15",
+          "lines": [
+            829,
+            829
+          ]
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "name": "PA0",
+      "lines": [
+        832,
+        840
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "28",
+          "lines": [
+            836,
+            836
+          ]
+        },
+        {
+          "reference": "CN8",
+          "pin": "1",
+          "lines": [
+            837,
+            837
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "14",
+          "lines": [
+            838,
+            838
+          ]
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "name": "OSC_OUT",
+      "lines": [
+        841,
+        849
+      ],
+      "contacts": [
+        {
+          "reference": "R4",
+          "pin": "2",
+          "lines": [
+            845,
+            845
+          ]
+        },
+        {
+          "reference": "SB4",
+          "pin": "2",
+          "lines": [
+            846,
+            846
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "6",
+          "lines": [
+            847,
+            847
+          ]
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "name": "OSC_IN",
+      "lines": [
+        850,
+        859
+      ],
+      "contacts": [
+        {
+          "reference": "R3",
+          "pin": "2",
+          "lines": [
+            854,
+            854
+          ]
+        },
+        {
+          "reference": "SB3",
+          "pin": "2",
+          "lines": [
+            855,
+            855
+          ]
+        },
+        {
+          "reference": "SB5",
+          "pin": "2",
+          "lines": [
+            856,
+            856
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "5",
+          "lines": [
+            857,
+            857
+          ]
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "name": "OSC32_OUT",
+      "lines": [
+        860,
+        868
+      ],
+      "contacts": [
+        {
+          "reference": "R2",
+          "pin": "2",
+          "lines": [
+            864,
+            864
+          ]
+        },
+        {
+          "reference": "SB2",
+          "pin": "1",
+          "lines": [
+            865,
+            865
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "4",
+          "lines": [
+            866,
+            866
+          ]
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "name": "OSC32_IN",
+      "lines": [
+        869,
+        877
+      ],
+      "contacts": [
+        {
+          "reference": "R1",
+          "pin": "2",
+          "lines": [
+            873,
+            873
+          ]
+        },
+        {
+          "reference": "SB1",
+          "pin": "1",
+          "lines": [
+            874,
+            874
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "3",
+          "lines": [
+            875,
+            875
+          ]
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "name": "NRST",
+      "lines": [
+        878,
+        893
+      ],
+      "contacts": [
+        {
+          "reference": "B2",
+          "pin": "3",
+          "lines": [
+            882,
+            882
+          ]
+        },
+        {
+          "reference": "B2",
+          "pin": "4",
+          "lines": [
+            883,
+            883
+          ]
+        },
+        {
+          "reference": "C1",
+          "pin": "2",
+          "lines": [
+            884,
+            884
+          ]
+        },
+        {
+          "reference": "CN4",
+          "pin": "12",
+          "lines": [
+            885,
+            885
+          ]
+        },
+        {
+          "reference": "CN6",
+          "pin": "3",
+          "lines": [
+            886,
+            886
+          ]
+        },
+        {
+          "reference": "CN7",
+          "pin": "14",
+          "lines": [
+            887,
+            887
+          ]
+        },
+        {
+          "reference": "R56",
+          "pin": "2",
+          "lines": [
+            888,
+            888
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "7",
+          "lines": [
+            889,
+            889
+          ]
+        },
+        {
+          "reference": "U4",
+          "pin": "1",
+          "lines": [
+            890,
+            890
+          ]
+        },
+        {
+          "reference": "U35",
+          "pin": "1",
+          "lines": [
+            891,
+            891
+          ]
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "name": "NetTP3_1",
+      "lines": [
+        894,
+        901
+      ],
+      "contacts": [
+        {
+          "reference": "TP3",
+          "pin": "1",
+          "lines": [
+            898,
+            898
+          ]
+        },
+        {
+          "reference": "U8",
+          "pin": "2",
+          "lines": [
+            899,
+            899
+          ]
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "name": "NetR64_1",
+      "lines": [
+        902,
+        911
+      ],
+      "contacts": [
+        {
+          "reference": "R64",
+          "pin": "1",
+          "lines": [
+            906,
+            906
+          ]
+        },
+        {
+          "reference": "R65",
+          "pin": "1",
+          "lines": [
+            907,
+            907
+          ]
+        },
+        {
+          "reference": "R66",
+          "pin": "1",
+          "lines": [
+            908,
+            908
+          ]
+        },
+        {
+          "reference": "U16",
+          "pin": "7",
+          "lines": [
+            909,
+            909
+          ]
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "name": "NetR61_1",
+      "lines": [
+        912,
+        919
+      ],
+      "contacts": [
+        {
+          "reference": "R61",
+          "pin": "1",
+          "lines": [
+            916,
+            916
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "C4",
+          "lines": [
+            917,
+            917
+          ]
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "name": "NetR60_1",
+      "lines": [
+        920,
+        927
+      ],
+      "contacts": [
+        {
+          "reference": "R60",
+          "pin": "1",
+          "lines": [
+            924,
+            924
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "D4",
+          "lines": [
+            925,
+            925
+          ]
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "name": "NetR57_1",
+      "lines": [
+        928,
+        935
+      ],
+      "contacts": [
+        {
+          "reference": "R57",
+          "pin": "1",
+          "lines": [
+            932,
+            932
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "J15",
+          "lines": [
+            933,
+            933
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "name": "NetR56_1",
+      "lines": [
+        936,
+        943
+      ],
+      "contacts": [
+        {
+          "reference": "R56",
+          "pin": "1",
+          "lines": [
+            940,
+            940
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "P3",
+          "lines": [
+            941,
+            941
+          ]
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "name": "NetR44_1",
+      "lines": [
+        944,
+        951
+      ],
+      "contacts": [
+        {
+          "reference": "R44",
+          "pin": "1",
+          "lines": [
+            948,
+            948
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "F15",
+          "lines": [
+            949,
+            949
+          ]
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "name": "NetR23_1",
+      "lines": [
+        952,
+        959
+      ],
+      "contacts": [
+        {
+          "reference": "R23",
+          "pin": "1",
+          "lines": [
+            956,
+            956
+          ]
+        },
+        {
+          "reference": "U8",
+          "pin": "1",
+          "lines": [
+            957,
+            957
+          ]
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "name": "NetR16_2",
+      "lines": [
+        960,
+        967
+      ],
+      "contacts": [
+        {
+          "reference": "R16",
+          "pin": "2",
+          "lines": [
+            964,
+            964
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "50",
+          "lines": [
+            965,
+            965
+          ]
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "name": "NetR10_1",
+      "lines": [
+        968,
+        975
+      ],
+      "contacts": [
+        {
+          "reference": "R10",
+          "pin": "1",
+          "lines": [
+            972,
+            972
+          ]
+        },
+        {
+          "reference": "SB8",
+          "pin": "2",
+          "lines": [
+            973,
+            973
+          ]
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "name": "NetQ4_1",
+      "lines": [
+        976,
+        984
+      ],
+      "contacts": [
+        {
+          "reference": "Q4",
+          "pin": "1",
+          "lines": [
+            980,
+            980
+          ]
+        },
+        {
+          "reference": "R18",
+          "pin": "2",
+          "lines": [
+            981,
+            981
+          ]
+        },
+        {
+          "reference": "R19",
+          "pin": "2",
+          "lines": [
+            982,
+            982
+          ]
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "name": "NetQ3_3",
+      "lines": [
+        985,
+        993
+      ],
+      "contacts": [
+        {
+          "reference": "Q3",
+          "pin": "3",
+          "lines": [
+            989,
+            989
+          ]
+        },
+        {
+          "reference": "R28",
+          "pin": "2",
+          "lines": [
+            990,
+            990
+          ]
+        },
+        {
+          "reference": "R31",
+          "pin": "1",
+          "lines": [
+            991,
+            991
+          ]
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "name": "NetQ2_3",
+      "lines": [
+        994,
+        1002
+      ],
+      "contacts": [
+        {
+          "reference": "Q2",
+          "pin": "3",
+          "lines": [
+            998,
+            998
+          ]
+        },
+        {
+          "reference": "R27",
+          "pin": "2",
+          "lines": [
+            999,
+            999
+          ]
+        },
+        {
+          "reference": "R30",
+          "pin": "1",
+          "lines": [
+            1000,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "name": "NetQ1_1",
+      "lines": [
+        1003,
+        1011
+      ],
+      "contacts": [
+        {
+          "reference": "Q1",
+          "pin": "1",
+          "lines": [
+            1007,
+            1007
+          ]
+        },
+        {
+          "reference": "R9",
+          "pin": "2",
+          "lines": [
+            1008,
+            1008
+          ]
+        },
+        {
+          "reference": "R10",
+          "pin": "2",
+          "lines": [
+            1009,
+            1009
+          ]
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "name": "NetLD7_1",
+      "lines": [
+        1012,
+        1019
+      ],
+      "contacts": [
+        {
+          "reference": "LD7",
+          "pin": "1",
+          "lines": [
+            1016,
+            1016
+          ]
+        },
+        {
+          "reference": "R11",
+          "pin": "1",
+          "lines": [
+            1017,
+            1017
+          ]
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "name": "NetLD6_2",
+      "lines": [
+        1020,
+        1027
+      ],
+      "contacts": [
+        {
+          "reference": "LD6",
+          "pin": "2",
+          "lines": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "reference": "R69",
+          "pin": "1",
+          "lines": [
+            1025,
+            1025
+          ]
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "name": "NetLD6_1",
+      "lines": [
+        1028,
+        1035
+      ],
+      "contacts": [
+        {
+          "reference": "LD6",
+          "pin": "1",
+          "lines": [
+            1032,
+            1032
+          ]
+        },
+        {
+          "reference": "R68",
+          "pin": "1",
+          "lines": [
+            1033,
+            1033
+          ]
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "name": "NetLD5_2",
+      "lines": [
+        1036,
+        1043
+      ],
+      "contacts": [
+        {
+          "reference": "LD5",
+          "pin": "2",
+          "lines": [
+            1040,
+            1040
+          ]
+        },
+        {
+          "reference": "Q4",
+          "pin": "3",
+          "lines": [
+            1041,
+            1041
+          ]
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "name": "NetLD5_1",
+      "lines": [
+        1044,
+        1051
+      ],
+      "contacts": [
+        {
+          "reference": "LD5",
+          "pin": "1",
+          "lines": [
+            1048,
+            1048
+          ]
+        },
+        {
+          "reference": "R20",
+          "pin": "1",
+          "lines": [
+            1049,
+            1049
+          ]
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "name": "NetLD4_2",
+      "lines": [
+        1052,
+        1059
+      ],
+      "contacts": [
+        {
+          "reference": "LD4",
+          "pin": "2",
+          "lines": [
+            1056,
+            1056
+          ]
+        },
+        {
+          "reference": "R72",
+          "pin": "2",
+          "lines": [
+            1057,
+            1057
+          ]
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "name": "NetLD4_1",
+      "lines": [
+        1060,
+        1067
+      ],
+      "contacts": [
+        {
+          "reference": "LD4",
+          "pin": "1",
+          "lines": [
+            1064,
+            1064
+          ]
+        },
+        {
+          "reference": "R70",
+          "pin": "1",
+          "lines": [
+            1065,
+            1065
+          ]
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "name": "NetLD1_2",
+      "lines": [
+        1068,
+        1075
+      ],
+      "contacts": [
+        {
+          "reference": "LD1",
+          "pin": "2",
+          "lines": [
+            1072,
+            1072
+          ]
+        },
+        {
+          "reference": "Q1",
+          "pin": "3",
+          "lines": [
+            1073,
+            1073
+          ]
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "name": "NetLD1_1",
+      "lines": [
+        1076,
+        1083
+      ],
+      "contacts": [
+        {
+          "reference": "LD1",
+          "pin": "1",
+          "lines": [
+            1080,
+            1080
+          ]
+        },
+        {
+          "reference": "R6",
+          "pin": "1",
+          "lines": [
+            1081,
+            1081
+          ]
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "name": "NetJP9_1",
+      "lines": [
+        1084,
+        1091
+      ],
+      "contacts": [
+        {
+          "reference": "JP9",
+          "pin": "1",
+          "lines": [
+            1088,
+            1088
+          ]
+        },
+        {
+          "reference": "R29",
+          "pin": "2",
+          "lines": [
+            1089,
+            1089
+          ]
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "name": "NetD3_2",
+      "lines": [
+        1092,
+        1099
+      ],
+      "contacts": [
+        {
+          "reference": "D3",
+          "pin": "2",
+          "lines": [
+            1096,
+            1096
+          ]
+        },
+        {
+          "reference": "R35",
+          "pin": "2",
+          "lines": [
+            1097,
+            1097
+          ]
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "name": "NetCN13_B5",
+      "lines": [
+        1100,
+        1108
+      ],
+      "contacts": [
+        {
+          "reference": "CN13",
+          "pin": "B5",
+          "lines": [
+            1104,
+            1104
+          ]
+        },
+        {
+          "reference": "R31",
+          "pin": "2",
+          "lines": [
+            1105,
+            1105
+          ]
+        },
+        {
+          "reference": "U20",
+          "pin": "1",
+          "lines": [
+            1106,
+            1106
+          ]
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "name": "NetCN13_A5",
+      "lines": [
+        1109,
+        1117
+      ],
+      "contacts": [
+        {
+          "reference": "CN13",
+          "pin": "A5",
+          "lines": [
+            1113,
+            1113
+          ]
+        },
+        {
+          "reference": "R30",
+          "pin": "2",
+          "lines": [
+            1114,
+            1114
+          ]
+        },
+        {
+          "reference": "U19",
+          "pin": "1",
+          "lines": [
+            1115,
+            1115
+          ]
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "name": "NetCN11_1",
+      "lines": [
+        1118,
+        1127
+      ],
+      "contacts": [
+        {
+          "reference": "CN11",
+          "pin": "1",
+          "lines": [
+            1122,
+            1122
+          ]
+        },
+        {
+          "reference": "JP4",
+          "pin": "2",
+          "lines": [
+            1123,
+            1123
+          ]
+        },
+        {
+          "reference": "U23",
+          "pin": "6",
+          "lines": [
+            1124,
+            1124
+          ]
+        },
+        {
+          "reference": "U24",
+          "pin": "3",
+          "lines": [
+            1125,
+            1125
+          ]
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "name": "NetCN6_1",
+      "lines": [
+        1128,
+        1135
+      ],
+      "contacts": [
+        {
+          "reference": "CN6",
+          "pin": "1",
+          "lines": [
+            1132,
+            1132
+          ]
+        },
+        {
+          "reference": "R5",
+          "pin": "1",
+          "lines": [
+            1133,
+            1133
+          ]
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "name": "NetCN4_9",
+      "lines": [
+        1136,
+        1143
+      ],
+      "contacts": [
+        {
+          "reference": "CN4",
+          "pin": "9",
+          "lines": [
+            1140,
+            1140
+          ]
+        },
+        {
+          "reference": "R7",
+          "pin": "2",
+          "lines": [
+            1141,
+            1141
+          ]
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "name": "NetCN1_B5",
+      "lines": [
+        1144,
+        1152
+      ],
+      "contacts": [
+        {
+          "reference": "CN1",
+          "pin": "B5",
+          "lines": [
+            1148,
+            1148
+          ]
+        },
+        {
+          "reference": "R46",
+          "pin": "2",
+          "lines": [
+            1149,
+            1149
+          ]
+        },
+        {
+          "reference": "R47",
+          "pin": "1",
+          "lines": [
+            1150,
+            1150
+          ]
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "name": "NetCN1_A5",
+      "lines": [
+        1153,
+        1161
+      ],
+      "contacts": [
+        {
+          "reference": "CN1",
+          "pin": "A5",
+          "lines": [
+            1157,
+            1157
+          ]
+        },
+        {
+          "reference": "R43",
+          "pin": "1",
+          "lines": [
+            1158,
+            1158
+          ]
+        },
+        {
+          "reference": "R45",
+          "pin": "2",
+          "lines": [
+            1159,
+            1159
+          ]
+        }
+      ]
+    },
+    {
+      "id": 127,
+      "name": "NetC65_1",
+      "lines": [
+        1162,
+        1169
+      ],
+      "contacts": [
+        {
+          "reference": "C65",
+          "pin": "1",
+          "lines": [
+            1166,
+            1166
+          ]
+        },
+        {
+          "reference": "JP4",
+          "pin": "3",
+          "lines": [
+            1167,
+            1167
+          ]
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "name": "NetC63_1",
+      "lines": [
+        1170,
+        1178
+      ],
+      "contacts": [
+        {
+          "reference": "C63",
+          "pin": "1",
+          "lines": [
+            1174,
+            1174
+          ]
+        },
+        {
+          "reference": "JP4",
+          "pin": "1",
+          "lines": [
+            1175,
+            1175
+          ]
+        },
+        {
+          "reference": "R35",
+          "pin": "1",
+          "lines": [
+            1176,
+            1176
+          ]
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "name": "NetC53_2",
+      "lines": [
+        1179,
+        1189
+      ],
+      "contacts": [
+        {
+          "reference": "C53",
+          "pin": "2",
+          "lines": [
+            1183,
+            1183
+          ]
+        },
+        {
+          "reference": "D1",
+          "pin": "2",
+          "lines": [
+            1184,
+            1184
+          ]
+        },
+        {
+          "reference": "D2",
+          "pin": "2",
+          "lines": [
+            1185,
+            1185
+          ]
+        },
+        {
+          "reference": "U18",
+          "pin": "3",
+          "lines": [
+            1186,
+            1186
+          ]
+        },
+        {
+          "reference": "U18",
+          "pin": "5",
+          "lines": [
+            1187,
+            1187
+          ]
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "name": "NetC43_2",
+      "lines": [
+        1190,
+        1197
+      ],
+      "contacts": [
+        {
+          "reference": "C43",
+          "pin": "2",
+          "lines": [
+            1194,
+            1194
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "F13",
+          "lines": [
+            1195,
+            1195
+          ]
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "name": "NetC42_2",
+      "lines": [
+        1198,
+        1205
+      ],
+      "contacts": [
+        {
+          "reference": "C42",
+          "pin": "2",
+          "lines": [
+            1202,
+            1202
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "M10",
+          "lines": [
+            1203,
+            1203
+          ]
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "name": "NetC38_2",
+      "lines": [
+        1206,
+        1213
+      ],
+      "contacts": [
+        {
+          "reference": "C38",
+          "pin": "2",
+          "lines": [
+            1210,
+            1210
+          ]
+        },
+        {
+          "reference": "U16",
+          "pin": "1",
+          "lines": [
+            1211,
+            1211
+          ]
+        }
+      ]
+    },
+    {
+      "id": 133,
+      "name": "NetC34_2",
+      "lines": [
+        1214,
+        1221
+      ],
+      "contacts": [
+        {
+          "reference": "C34",
+          "pin": "2",
+          "lines": [
+            1218,
+            1218
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "J14",
+          "lines": [
+            1219,
+            1219
+          ]
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "name": "NetC24_2",
+      "lines": [
+        1222,
+        1229
+      ],
+      "contacts": [
+        {
+          "reference": "C24",
+          "pin": "2",
+          "lines": [
+            1226,
+            1226
+          ]
+        },
+        {
+          "reference": "U8",
+          "pin": "3",
+          "lines": [
+            1227,
+            1227
+          ]
+        }
+      ]
+    },
+    {
+      "id": 135,
+      "name": "NetC21_2",
+      "lines": [
+        1230,
+        1238
+      ],
+      "contacts": [
+        {
+          "reference": "C21",
+          "pin": "2",
+          "lines": [
+            1234,
+            1234
+          ]
+        },
+        {
+          "reference": "R3",
+          "pin": "1",
+          "lines": [
+            1235,
+            1235
+          ]
+        },
+        {
+          "reference": "X3",
+          "pin": "1",
+          "lines": [
+            1236,
+            1236
+          ]
+        }
+      ]
+    },
+    {
+      "id": 136,
+      "name": "NetC20_2",
+      "lines": [
+        1239,
+        1247
+      ],
+      "contacts": [
+        {
+          "reference": "C20",
+          "pin": "2",
+          "lines": [
+            1243,
+            1243
+          ]
+        },
+        {
+          "reference": "R1",
+          "pin": "1",
+          "lines": [
+            1244,
+            1244
+          ]
+        },
+        {
+          "reference": "X2",
+          "pin": "2",
+          "lines": [
+            1245,
+            1245
+          ]
+        }
+      ]
+    },
+    {
+      "id": 137,
+      "name": "NetC19_2",
+      "lines": [
+        1248,
+        1256
+      ],
+      "contacts": [
+        {
+          "reference": "C19",
+          "pin": "2",
+          "lines": [
+            1252,
+            1252
+          ]
+        },
+        {
+          "reference": "R2",
+          "pin": "1",
+          "lines": [
+            1253,
+            1253
+          ]
+        },
+        {
+          "reference": "X2",
+          "pin": "1",
+          "lines": [
+            1254,
+            1254
+          ]
+        }
+      ]
+    },
+    {
+      "id": 138,
+      "name": "NetC18_2",
+      "lines": [
+        1257,
+        1265
+      ],
+      "contacts": [
+        {
+          "reference": "C18",
+          "pin": "2",
+          "lines": [
+            1261,
+            1261
+          ]
+        },
+        {
+          "reference": "R4",
+          "pin": "1",
+          "lines": [
+            1262,
+            1262
+          ]
+        },
+        {
+          "reference": "X3",
+          "pin": "3",
+          "lines": [
+            1263,
+            1263
+          ]
+        }
+      ]
+    },
+    {
+      "id": 139,
+      "name": "NetC11_1",
+      "lines": [
+        1266,
+        1274
+      ],
+      "contacts": [
+        {
+          "reference": "C11",
+          "pin": "1",
+          "lines": [
+            1270,
+            1270
+          ]
+        },
+        {
+          "reference": "R33",
+          "pin": "1",
+          "lines": [
+            1271,
+            1271
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "30",
+          "lines": [
+            1272,
+            1272
+          ]
+        }
+      ]
+    },
+    {
+      "id": 140,
+      "name": "NetC4_2",
+      "lines": [
+        1275,
+        1284
+      ],
+      "contacts": [
+        {
+          "reference": "C4",
+          "pin": "2",
+          "lines": [
+            1279,
+            1279
+          ]
+        },
+        {
+          "reference": "C5",
+          "pin": "1",
+          "lines": [
+            1280,
+            1280
+          ]
+        },
+        {
+          "reference": "SB7",
+          "pin": "1",
+          "lines": [
+            1281,
+            1281
+          ]
+        },
+        {
+          "reference": "U6",
+          "pin": "4",
+          "lines": [
+            1282,
+            1282
+          ]
+        }
+      ]
+    },
+    {
+      "id": 141,
+      "name": "NetB3_1",
+      "lines": [
+        1285,
+        1295
+      ],
+      "contacts": [
+        {
+          "reference": "B3",
+          "pin": "1",
+          "lines": [
+            1289,
+            1289
+          ]
+        },
+        {
+          "reference": "B3",
+          "pin": "3",
+          "lines": [
+            1290,
+            1290
+          ]
+        },
+        {
+          "reference": "R12",
+          "pin": "2",
+          "lines": [
+            1291,
+            1291
+          ]
+        },
+        {
+          "reference": "SB6",
+          "pin": "2",
+          "lines": [
+            1292,
+            1292
+          ]
+        },
+        {
+          "reference": "U2",
+          "pin": "1",
+          "lines": [
+            1293,
+            1293
+          ]
+        }
+      ]
+    },
+    {
+      "id": 142,
+      "name": "LIN.TX",
+      "lines": [
+        1296,
+        1303
+      ],
+      "contacts": [
+        {
+          "reference": "SB53",
+          "pin": "2",
+          "lines": [
+            1300,
+            1300
+          ]
+        },
+        {
+          "reference": "U23",
+          "pin": "4",
+          "lines": [
+            1301,
+            1301
+          ]
+        }
+      ]
+    },
+    {
+      "id": 143,
+      "name": "LIN.SLPN",
+      "lines": [
+        1304,
+        1311
+      ],
+      "contacts": [
+        {
+          "reference": "SB52",
+          "pin": "2",
+          "lines": [
+            1308,
+            1308
+          ]
+        },
+        {
+          "reference": "U23",
+          "pin": "2",
+          "lines": [
+            1309,
+            1309
+          ]
+        }
+      ]
+    },
+    {
+      "id": 144,
+      "name": "LIN.RX",
+      "lines": [
+        1312,
+        1320
+      ],
+      "contacts": [
+        {
+          "reference": "R36",
+          "pin": "1",
+          "lines": [
+            1316,
+            1316
+          ]
+        },
+        {
+          "reference": "SB10",
+          "pin": "2",
+          "lines": [
+            1317,
+            1317
+          ]
+        },
+        {
+          "reference": "U23",
+          "pin": "1",
+          "lines": [
+            1318,
+            1318
+          ]
+        }
+      ]
+    },
+    {
+      "id": 145,
+      "name": "GNDDetect",
+      "lines": [
+        1321,
+        1329
+      ],
+      "contacts": [
+        {
+          "reference": "CN4",
+          "pin": "11",
+          "lines": [
+            1325,
+            1325
+          ]
+        },
+        {
+          "reference": "R8",
+          "pin": "2",
+          "lines": [
+            1326,
+            1326
+          ]
+        },
+        {
+          "reference": "U34",
+          "pin": "1",
+          "lines": [
+            1327,
+            1327
+          ]
+        }
+      ]
+    },
+    {
+      "id": 146,
+      "name": "GND",
+      "lines": [
+        1330,
+        1547
+      ],
+      "contacts": [
+        {
+          "reference": "B2",
+          "pin": "1",
+          "lines": [
+            1334,
+            1334
+          ]
+        },
+        {
+          "reference": "B2",
+          "pin": "2",
+          "lines": [
+            1335,
+            1335
+          ]
+        },
+        {
+          "reference": "B3",
+          "pin": "5",
+          "lines": [
+            1336,
+            1336
+          ]
+        },
+        {
+          "reference": "C1",
+          "pin": "1",
+          "lines": [
+            1337,
+            1337
+          ]
+        },
+        {
+          "reference": "C2",
+          "pin": "1",
+          "lines": [
+            1338,
+            1338
+          ]
+        },
+        {
+          "reference": "C3",
+          "pin": "1",
+          "lines": [
+            1339,
+            1339
+          ]
+        },
+        {
+          "reference": "C4",
+          "pin": "1",
+          "lines": [
+            1340,
+            1340
+          ]
+        },
+        {
+          "reference": "C5",
+          "pin": "2",
+          "lines": [
+            1341,
+            1341
+          ]
+        },
+        {
+          "reference": "C6",
+          "pin": "2",
+          "lines": [
+            1342,
+            1342
+          ]
+        },
+        {
+          "reference": "C7",
+          "pin": "1",
+          "lines": [
+            1343,
+            1343
+          ]
+        },
+        {
+          "reference": "C8",
+          "pin": "1",
+          "lines": [
+            1344,
+            1344
+          ]
+        },
+        {
+          "reference": "C9",
+          "pin": "1",
+          "lines": [
+            1345,
+            1345
+          ]
+        },
+        {
+          "reference": "C10",
+          "pin": "1",
+          "lines": [
+            1346,
+            1346
+          ]
+        },
+        {
+          "reference": "C11",
+          "pin": "2",
+          "lines": [
+            1347,
+            1347
+          ]
+        },
+        {
+          "reference": "C12",
+          "pin": "2",
+          "lines": [
+            1348,
+            1348
+          ]
+        },
+        {
+          "reference": "C13",
+          "pin": "2",
+          "lines": [
+            1349,
+            1349
+          ]
+        },
+        {
+          "reference": "C14",
+          "pin": "1",
+          "lines": [
+            1350,
+            1350
+          ]
+        },
+        {
+          "reference": "C15",
+          "pin": "1",
+          "lines": [
+            1351,
+            1351
+          ]
+        },
+        {
+          "reference": "C16",
+          "pin": "1",
+          "lines": [
+            1352,
+            1352
+          ]
+        },
+        {
+          "reference": "C17",
+          "pin": "1",
+          "lines": [
+            1353,
+            1353
+          ]
+        },
+        {
+          "reference": "C18",
+          "pin": "1",
+          "lines": [
+            1354,
+            1354
+          ]
+        },
+        {
+          "reference": "C19",
+          "pin": "1",
+          "lines": [
+            1355,
+            1355
+          ]
+        },
+        {
+          "reference": "C20",
+          "pin": "1",
+          "lines": [
+            1356,
+            1356
+          ]
+        },
+        {
+          "reference": "C21",
+          "pin": "1",
+          "lines": [
+            1357,
+            1357
+          ]
+        },
+        {
+          "reference": "C22",
+          "pin": "1",
+          "lines": [
+            1358,
+            1358
+          ]
+        },
+        {
+          "reference": "C23",
+          "pin": "2",
+          "lines": [
+            1359,
+            1359
+          ]
+        },
+        {
+          "reference": "C24",
+          "pin": "1",
+          "lines": [
+            1360,
+            1360
+          ]
+        },
+        {
+          "reference": "C25",
+          "pin": "2",
+          "lines": [
+            1361,
+            1361
+          ]
+        },
+        {
+          "reference": "C26",
+          "pin": "2",
+          "lines": [
+            1362,
+            1362
+          ]
+        },
+        {
+          "reference": "C27",
+          "pin": "2",
+          "lines": [
+            1363,
+            1363
+          ]
+        },
+        {
+          "reference": "C28",
+          "pin": "1",
+          "lines": [
+            1364,
+            1364
+          ]
+        },
+        {
+          "reference": "C29",
+          "pin": "2",
+          "lines": [
+            1365,
+            1365
+          ]
+        },
+        {
+          "reference": "C30",
+          "pin": "2",
+          "lines": [
+            1366,
+            1366
+          ]
+        },
+        {
+          "reference": "C31",
+          "pin": "1",
+          "lines": [
+            1367,
+            1367
+          ]
+        },
+        {
+          "reference": "C32",
+          "pin": "2",
+          "lines": [
+            1368,
+            1368
+          ]
+        },
+        {
+          "reference": "C33",
+          "pin": "1",
+          "lines": [
+            1369,
+            1369
+          ]
+        },
+        {
+          "reference": "C34",
+          "pin": "1",
+          "lines": [
+            1370,
+            1370
+          ]
+        },
+        {
+          "reference": "C35",
+          "pin": "1",
+          "lines": [
+            1371,
+            1371
+          ]
+        },
+        {
+          "reference": "C36",
+          "pin": "2",
+          "lines": [
+            1372,
+            1372
+          ]
+        },
+        {
+          "reference": "C37",
+          "pin": "1",
+          "lines": [
+            1373,
+            1373
+          ]
+        },
+        {
+          "reference": "C38",
+          "pin": "1",
+          "lines": [
+            1374,
+            1374
+          ]
+        },
+        {
+          "reference": "C39",
+          "pin": "1",
+          "lines": [
+            1375,
+            1375
+          ]
+        },
+        {
+          "reference": "C40",
+          "pin": "1",
+          "lines": [
+            1376,
+            1376
+          ]
+        },
+        {
+          "reference": "C41",
+          "pin": "1",
+          "lines": [
+            1377,
+            1377
+          ]
+        },
+        {
+          "reference": "C42",
+          "pin": "1",
+          "lines": [
+            1378,
+            1378
+          ]
+        },
+        {
+          "reference": "C43",
+          "pin": "1",
+          "lines": [
+            1379,
+            1379
+          ]
+        },
+        {
+          "reference": "C44",
+          "pin": "2",
+          "lines": [
+            1380,
+            1380
+          ]
+        },
+        {
+          "reference": "C45",
+          "pin": "2",
+          "lines": [
+            1381,
+            1381
+          ]
+        },
+        {
+          "reference": "C46",
+          "pin": "2",
+          "lines": [
+            1382,
+            1382
+          ]
+        },
+        {
+          "reference": "C47",
+          "pin": "2",
+          "lines": [
+            1383,
+            1383
+          ]
+        },
+        {
+          "reference": "C48",
+          "pin": "2",
+          "lines": [
+            1384,
+            1384
+          ]
+        },
+        {
+          "reference": "C49",
+          "pin": "2",
+          "lines": [
+            1385,
+            1385
+          ]
+        },
+        {
+          "reference": "C50",
+          "pin": "2",
+          "lines": [
+            1386,
+            1386
+          ]
+        },
+        {
+          "reference": "C51",
+          "pin": "2",
+          "lines": [
+            1387,
+            1387
+          ]
+        },
+        {
+          "reference": "C52",
+          "pin": "2",
+          "lines": [
+            1388,
+            1388
+          ]
+        },
+        {
+          "reference": "C53",
+          "pin": "1",
+          "lines": [
+            1389,
+            1389
+          ]
+        },
+        {
+          "reference": "C54",
+          "pin": "1",
+          "lines": [
+            1390,
+            1390
+          ]
+        },
+        {
+          "reference": "C55",
+          "pin": "2",
+          "lines": [
+            1391,
+            1391
+          ]
+        },
+        {
+          "reference": "C56",
+          "pin": "2",
+          "lines": [
+            1392,
+            1392
+          ]
+        },
+        {
+          "reference": "C57",
+          "pin": "2",
+          "lines": [
+            1393,
+            1393
+          ]
+        },
+        {
+          "reference": "C58",
+          "pin": "2",
+          "lines": [
+            1394,
+            1394
+          ]
+        },
+        {
+          "reference": "C59",
+          "pin": "2",
+          "lines": [
+            1395,
+            1395
+          ]
+        },
+        {
+          "reference": "C60",
+          "pin": "2",
+          "lines": [
+            1396,
+            1396
+          ]
+        },
+        {
+          "reference": "C61",
+          "pin": "2",
+          "lines": [
+            1397,
+            1397
+          ]
+        },
+        {
+          "reference": "C62",
+          "pin": "2",
+          "lines": [
+            1398,
+            1398
+          ]
+        },
+        {
+          "reference": "C63",
+          "pin": "2",
+          "lines": [
+            1399,
+            1399
+          ]
+        },
+        {
+          "reference": "C64",
+          "pin": "2",
+          "lines": [
+            1400,
+            1400
+          ]
+        },
+        {
+          "reference": "C65",
+          "pin": "2",
+          "lines": [
+            1401,
+            1401
+          ]
+        },
+        {
+          "reference": "CN1",
+          "pin": "A1",
+          "lines": [
+            1402,
+            1402
+          ]
+        },
+        {
+          "reference": "CN1",
+          "pin": "A12",
+          "lines": [
+            1403,
+            1403
+          ]
+        },
+        {
+          "reference": "CN1",
+          "pin": "B1",
+          "lines": [
+            1404,
+            1404
+          ]
+        },
+        {
+          "reference": "CN1",
+          "pin": "B12",
+          "lines": [
+            1405,
+            1405
+          ]
+        },
+        {
+          "reference": "CN1",
+          "pin": "SH1",
+          "lines": [
+            1406,
+            1406
+          ]
+        },
+        {
+          "reference": "CN1",
+          "pin": "SH2",
+          "lines": [
+            1407,
+            1407
+          ]
+        },
+        {
+          "reference": "CN1",
+          "pin": "SH3",
+          "lines": [
+            1408,
+            1408
+          ]
+        },
+        {
+          "reference": "CN1",
+          "pin": "SH4",
+          "lines": [
+            1409,
+            1409
+          ]
+        },
+        {
+          "reference": "CN2",
+          "pin": "1",
+          "lines": [
+            1410,
+            1410
+          ]
+        },
+        {
+          "reference": "CN2",
+          "pin": "2",
+          "lines": [
+            1411,
+            1411
+          ]
+        },
+        {
+          "reference": "CN3",
+          "pin": "1",
+          "lines": [
+            1412,
+            1412
+          ]
+        },
+        {
+          "reference": "CN3",
+          "pin": "2",
+          "lines": [
+            1413,
+            1413
+          ]
+        },
+        {
+          "reference": "CN4",
+          "pin": "5",
+          "lines": [
+            1414,
+            1414
+          ]
+        },
+        {
+          "reference": "CN4",
+          "pin": "7",
+          "lines": [
+            1415,
+            1415
+          ]
+        },
+        {
+          "reference": "CN5",
+          "pin": "7",
+          "lines": [
+            1416,
+            1416
+          ]
+        },
+        {
+          "reference": "CN6",
+          "pin": "6",
+          "lines": [
+            1417,
+            1417
+          ]
+        },
+        {
+          "reference": "CN6",
+          "pin": "7",
+          "lines": [
+            1418,
+            1418
+          ]
+        },
+        {
+          "reference": "CN7",
+          "pin": "8",
+          "lines": [
+            1419,
+            1419
+          ]
+        },
+        {
+          "reference": "CN7",
+          "pin": "19",
+          "lines": [
+            1420,
+            1420
+          ]
+        },
+        {
+          "reference": "CN7",
+          "pin": "20",
+          "lines": [
+            1421,
+            1421
+          ]
+        },
+        {
+          "reference": "CN7",
+          "pin": "22",
+          "lines": [
+            1422,
+            1422
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "9",
+          "lines": [
+            1423,
+            1423
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "20",
+          "lines": [
+            1424,
+            1424
+          ]
+        },
+        {
+          "reference": "CN11",
+          "pin": "3",
+          "lines": [
+            1425,
+            1425
+          ]
+        },
+        {
+          "reference": "CN13",
+          "pin": "A1",
+          "lines": [
+            1426,
+            1426
+          ]
+        },
+        {
+          "reference": "CN13",
+          "pin": "A12",
+          "lines": [
+            1427,
+            1427
+          ]
+        },
+        {
+          "reference": "CN13",
+          "pin": "B1",
+          "lines": [
+            1428,
+            1428
+          ]
+        },
+        {
+          "reference": "CN13",
+          "pin": "B12",
+          "lines": [
+            1429,
+            1429
+          ]
+        },
+        {
+          "reference": "CN13",
+          "pin": "SH1",
+          "lines": [
+            1430,
+            1430
+          ]
+        },
+        {
+          "reference": "CN13",
+          "pin": "SH2",
+          "lines": [
+            1431,
+            1431
+          ]
+        },
+        {
+          "reference": "CN13",
+          "pin": "SH3",
+          "lines": [
+            1432,
+            1432
+          ]
+        },
+        {
+          "reference": "CN13",
+          "pin": "SH4",
+          "lines": [
+            1433,
+            1433
+          ]
+        },
+        {
+          "reference": "CN17",
+          "pin": "3",
+          "lines": [
+            1434,
+            1434
+          ]
+        },
+        {
+          "reference": "CN18",
+          "pin": "3",
+          "lines": [
+            1435,
+            1435
+          ]
+        },
+        {
+          "reference": "JP3",
+          "pin": "2",
+          "lines": [
+            1436,
+            1436
+          ]
+        },
+        {
+          "reference": "LD4",
+          "pin": "3",
+          "lines": [
+            1437,
+            1437
+          ]
+        },
+        {
+          "reference": "LD6",
+          "pin": "3",
+          "lines": [
+            1438,
+            1438
+          ]
+        },
+        {
+          "reference": "LD7",
+          "pin": "2",
+          "lines": [
+            1439,
+            1439
+          ]
+        },
+        {
+          "reference": "Q1",
+          "pin": "2",
+          "lines": [
+            1440,
+            1440
+          ]
+        },
+        {
+          "reference": "Q2",
+          "pin": "2",
+          "lines": [
+            1441,
+            1441
+          ]
+        },
+        {
+          "reference": "Q3",
+          "pin": "2",
+          "lines": [
+            1442,
+            1442
+          ]
+        },
+        {
+          "reference": "Q4",
+          "pin": "2",
+          "lines": [
+            1443,
+            1443
+          ]
+        },
+        {
+          "reference": "R8",
+          "pin": "1",
+          "lines": [
+            1444,
+            1444
+          ]
+        },
+        {
+          "reference": "R9",
+          "pin": "1",
+          "lines": [
+            1445,
+            1445
+          ]
+        },
+        {
+          "reference": "R12",
+          "pin": "1",
+          "lines": [
+            1446,
+            1446
+          ]
+        },
+        {
+          "reference": "R13",
+          "pin": "1",
+          "lines": [
+            1447,
+            1447
+          ]
+        },
+        {
+          "reference": "R18",
+          "pin": "1",
+          "lines": [
+            1448,
+            1448
+          ]
+        },
+        {
+          "reference": "R22",
+          "pin": "1",
+          "lines": [
+            1449,
+            1449
+          ]
+        },
+        {
+          "reference": "R24",
+          "pin": "1",
+          "lines": [
+            1450,
+            1450
+          ]
+        },
+        {
+          "reference": "R25",
+          "pin": "2",
+          "lines": [
+            1451,
+            1451
+          ]
+        },
+        {
+          "reference": "R26",
+          "pin": "2",
+          "lines": [
+            1452,
+            1452
+          ]
+        },
+        {
+          "reference": "R27",
+          "pin": "1",
+          "lines": [
+            1453,
+            1453
+          ]
+        },
+        {
+          "reference": "R28",
+          "pin": "1",
+          "lines": [
+            1454,
+            1454
+          ]
+        },
+        {
+          "reference": "R37",
+          "pin": "1",
+          "lines": [
+            1455,
+            1455
+          ]
+        },
+        {
+          "reference": "R43",
+          "pin": "2",
+          "lines": [
+            1456,
+            1456
+          ]
+        },
+        {
+          "reference": "R47",
+          "pin": "2",
+          "lines": [
+            1457,
+            1457
+          ]
+        },
+        {
+          "reference": "R55",
+          "pin": "2",
+          "lines": [
+            1458,
+            1458
+          ]
+        },
+        {
+          "reference": "R57",
+          "pin": "2",
+          "lines": [
+            1459,
+            1459
+          ]
+        },
+        {
+          "reference": "R59",
+          "pin": "2",
+          "lines": [
+            1460,
+            1460
+          ]
+        },
+        {
+          "reference": "R63",
+          "pin": "1",
+          "lines": [
+            1461,
+            1461
+          ]
+        },
+        {
+          "reference": "R66",
+          "pin": "2",
+          "lines": [
+            1462,
+            1462
+          ]
+        },
+        {
+          "reference": "R67",
+          "pin": "1",
+          "lines": [
+            1463,
+            1463
+          ]
+        },
+        {
+          "reference": "SB31",
+          "pin": "1",
+          "lines": [
+            1464,
+            1464
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "18",
+          "lines": [
+            1465,
+            1465
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "31",
+          "lines": [
+            1466,
+            1466
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "47",
+          "lines": [
+            1467,
+            1467
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "63",
+          "lines": [
+            1468,
+            1468
+          ]
+        },
+        {
+          "reference": "U2",
+          "pin": "2",
+          "lines": [
+            1469,
+            1469
+          ]
+        },
+        {
+          "reference": "U3",
+          "pin": "2",
+          "lines": [
+            1470,
+            1470
+          ]
+        },
+        {
+          "reference": "U4",
+          "pin": "2",
+          "lines": [
+            1471,
+            1471
+          ]
+        },
+        {
+          "reference": "U5",
+          "pin": "1",
+          "lines": [
+            1472,
+            1472
+          ]
+        },
+        {
+          "reference": "U6",
+          "pin": "2",
+          "lines": [
+            1473,
+            1473
+          ]
+        },
+        {
+          "reference": "U6",
+          "pin": "EP",
+          "lines": [
+            1474,
+            1474
+          ]
+        },
+        {
+          "reference": "U7",
+          "pin": "2",
+          "lines": [
+            1475,
+            1475
+          ]
+        },
+        {
+          "reference": "U8",
+          "pin": "4",
+          "lines": [
+            1476,
+            1476
+          ]
+        },
+        {
+          "reference": "U11",
+          "pin": "3",
+          "lines": [
+            1477,
+            1477
+          ]
+        },
+        {
+          "reference": "U12",
+          "pin": "3",
+          "lines": [
+            1478,
+            1478
+          ]
+        },
+        {
+          "reference": "U12",
+          "pin": "4",
+          "lines": [
+            1479,
+            1479
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "D5",
+          "lines": [
+            1480,
+            1480
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "D6",
+          "lines": [
+            1481,
+            1481
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "D7",
+          "lines": [
+            1482,
+            1482
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "D8",
+          "lines": [
+            1483,
+            1483
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "D9",
+          "lines": [
+            1484,
+            1484
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "F2",
+          "lines": [
+            1485,
+            1485
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "F6",
+          "lines": [
+            1486,
+            1486
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "F7",
+          "lines": [
+            1487,
+            1487
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "F8",
+          "lines": [
+            1488,
+            1488
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "F9",
+          "lines": [
+            1489,
+            1489
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "F10",
+          "lines": [
+            1490,
+            1490
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "F12",
+          "lines": [
+            1491,
+            1491
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "G2",
+          "lines": [
+            1492,
+            1492
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "G6",
+          "lines": [
+            1493,
+            1493
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "G7",
+          "lines": [
+            1494,
+            1494
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "G8",
+          "lines": [
+            1495,
+            1495
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "G9",
+          "lines": [
+            1496,
+            1496
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "G10",
+          "lines": [
+            1497,
+            1497
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "G12",
+          "lines": [
+            1498,
+            1498
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "H6",
+          "lines": [
+            1499,
+            1499
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "H7",
+          "lines": [
+            1500,
+            1500
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "H8",
+          "lines": [
+            1501,
+            1501
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "H9",
+          "lines": [
+            1502,
+            1502
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "H10",
+          "lines": [
+            1503,
+            1503
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "H12",
+          "lines": [
+            1504,
+            1504
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "J6",
+          "lines": [
+            1505,
+            1505
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "J7",
+          "lines": [
+            1506,
+            1506
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "J8",
+          "lines": [
+            1507,
+            1507
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "J9",
+          "lines": [
+            1508,
+            1508
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "J10",
+          "lines": [
+            1509,
+            1509
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "K6",
+          "lines": [
+            1510,
+            1510
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "K7",
+          "lines": [
+            1511,
+            1511
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "K8",
+          "lines": [
+            1512,
+            1512
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "K9",
+          "lines": [
+            1513,
+            1513
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "K10",
+          "lines": [
+            1514,
+            1514
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "L4",
+          "lines": [
+            1515,
+            1515
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "M1",
+          "lines": [
+            1516,
+            1516
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "M8",
+          "lines": [
+            1517,
+            1517
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "M9",
+          "lines": [
+            1518,
+            1518
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "N1",
+          "lines": [
+            1519,
+            1519
+          ]
+        },
+        {
+          "reference": "U14",
+          "pin": "2",
+          "lines": [
+            1520,
+            1520
+          ]
+        },
+        {
+          "reference": "U15",
+          "pin": "3",
+          "lines": [
+            1521,
+            1521
+          ]
+        },
+        {
+          "reference": "U15",
+          "pin": "4",
+          "lines": [
+            1522,
+            1522
+          ]
+        },
+        {
+          "reference": "U16",
+          "pin": "8",
+          "lines": [
+            1523,
+            1523
+          ]
+        },
+        {
+          "reference": "U16",
+          "pin": "9",
+          "lines": [
+            1524,
+            1524
+          ]
+        },
+        {
+          "reference": "U17",
+          "pin": "2",
+          "lines": [
+            1525,
+            1525
+          ]
+        },
+        {
+          "reference": "U18",
+          "pin": "2",
+          "lines": [
+            1526,
+            1526
+          ]
+        },
+        {
+          "reference": "U19",
+          "pin": "2",
+          "lines": [
+            1527,
+            1527
+          ]
+        },
+        {
+          "reference": "U20",
+          "pin": "2",
+          "lines": [
+            1528,
+            1528
+          ]
+        },
+        {
+          "reference": "U21",
+          "pin": "2",
+          "lines": [
+            1529,
+            1529
+          ]
+        },
+        {
+          "reference": "U23",
+          "pin": "5",
+          "lines": [
+            1530,
+            1530
+          ]
+        },
+        {
+          "reference": "U23",
+          "pin": "9",
+          "lines": [
+            1531,
+            1531
+          ]
+        },
+        {
+          "reference": "U24",
+          "pin": "1",
+          "lines": [
+            1532,
+            1532
+          ]
+        },
+        {
+          "reference": "U30",
+          "pin": "2",
+          "lines": [
+            1533,
+            1533
+          ]
+        },
+        {
+          "reference": "U31",
+          "pin": "2",
+          "lines": [
+            1534,
+            1534
+          ]
+        },
+        {
+          "reference": "U32",
+          "pin": "2",
+          "lines": [
+            1535,
+            1535
+          ]
+        },
+        {
+          "reference": "U33",
+          "pin": "2",
+          "lines": [
+            1536,
+            1536
+          ]
+        },
+        {
+          "reference": "U34",
+          "pin": "2",
+          "lines": [
+            1537,
+            1537
+          ]
+        },
+        {
+          "reference": "U35",
+          "pin": "2",
+          "lines": [
+            1538,
+            1538
+          ]
+        },
+        {
+          "reference": "U36",
+          "pin": "2",
+          "lines": [
+            1539,
+            1539
+          ]
+        },
+        {
+          "reference": "U37",
+          "pin": "2",
+          "lines": [
+            1540,
+            1540
+          ]
+        },
+        {
+          "reference": "U38",
+          "pin": "2",
+          "lines": [
+            1541,
+            1541
+          ]
+        },
+        {
+          "reference": "X1",
+          "pin": "2",
+          "lines": [
+            1542,
+            1542
+          ]
+        },
+        {
+          "reference": "X1",
+          "pin": "4",
+          "lines": [
+            1543,
+            1543
+          ]
+        },
+        {
+          "reference": "X3",
+          "pin": "2",
+          "lines": [
+            1544,
+            1544
+          ]
+        },
+        {
+          "reference": "X3",
+          "pin": "4",
+          "lines": [
+            1545,
+            1545
+          ]
+        }
+      ]
+    },
+    {
+      "id": 147,
+      "name": "FDCAN.TX",
+      "lines": [
+        1548,
+        1555
+      ],
+      "contacts": [
+        {
+          "reference": "SB34",
+          "pin": "1",
+          "lines": [
+            1552,
+            1552
+          ]
+        },
+        {
+          "reference": "U7",
+          "pin": "1",
+          "lines": [
+            1553,
+            1553
+          ]
+        }
+      ]
+    },
+    {
+      "id": 148,
+      "name": "FDCAN.STBY",
+      "lines": [
+        1556,
+        1564
+      ],
+      "contacts": [
+        {
+          "reference": "R26",
+          "pin": "1",
+          "lines": [
+            1560,
+            1560
+          ]
+        },
+        {
+          "reference": "SB32",
+          "pin": "1",
+          "lines": [
+            1561,
+            1561
+          ]
+        },
+        {
+          "reference": "U7",
+          "pin": "8",
+          "lines": [
+            1562,
+            1562
+          ]
+        }
+      ]
+    },
+    {
+      "id": 149,
+      "name": "FDCAN.RX",
+      "lines": [
+        1565,
+        1572
+      ],
+      "contacts": [
+        {
+          "reference": "SB36",
+          "pin": "2",
+          "lines": [
+            1569,
+            1569
+          ]
+        },
+        {
+          "reference": "U7",
+          "pin": "4",
+          "lines": [
+            1570,
+            1570
+          ]
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "name": "DBG.VCP_TX",
+      "lines": [
+        1573,
+        1583
+      ],
+      "contacts": [
+        {
+          "reference": "CN4",
+          "pin": "14",
+          "lines": [
+            1577,
+            1577
+          ]
+        },
+        {
+          "reference": "R52",
+          "pin": "2",
+          "lines": [
+            1578,
+            1578
+          ]
+        },
+        {
+          "reference": "SB26",
+          "pin": "2",
+          "lines": [
+            1579,
+            1579
+          ]
+        },
+        {
+          "reference": "SB46",
+          "pin": "2",
+          "lines": [
+            1580,
+            1580
+          ]
+        },
+        {
+          "reference": "U36",
+          "pin": "1",
+          "lines": [
+            1581,
+            1581
+          ]
+        }
+      ]
+    },
+    {
+      "id": 151,
+      "name": "DBG.VCP_RX",
+      "lines": [
+        1584,
+        1593
+      ],
+      "contacts": [
+        {
+          "reference": "CN4",
+          "pin": "13",
+          "lines": [
+            1588,
+            1588
+          ]
+        },
+        {
+          "reference": "R53",
+          "pin": "2",
+          "lines": [
+            1589,
+            1589
+          ]
+        },
+        {
+          "reference": "SB12",
+          "pin": "2",
+          "lines": [
+            1590,
+            1590
+          ]
+        },
+        {
+          "reference": "U37",
+          "pin": "1",
+          "lines": [
+            1591,
+            1591
+          ]
+        }
+      ]
+    },
+    {
+      "id": 152,
+      "name": "DBG.SWO",
+      "lines": [
+        1594,
+        1604
+      ],
+      "contacts": [
+        {
+          "reference": "CN4",
+          "pin": "8",
+          "lines": [
+            1598,
+            1598
+          ]
+        },
+        {
+          "reference": "R49",
+          "pin": "2",
+          "lines": [
+            1599,
+            1599
+          ]
+        },
+        {
+          "reference": "SB20",
+          "pin": "1",
+          "lines": [
+            1600,
+            1600
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "55",
+          "lines": [
+            1601,
+            1601
+          ]
+        },
+        {
+          "reference": "U32",
+          "pin": "1",
+          "lines": [
+            1602,
+            1602
+          ]
+        }
+      ]
+    },
+    {
+      "id": 153,
+      "name": "DBG.SWDIO",
+      "lines": [
+        1605,
+        1615
+      ],
+      "contacts": [
+        {
+          "reference": "CN4",
+          "pin": "4",
+          "lines": [
+            1609,
+            1609
+          ]
+        },
+        {
+          "reference": "R48",
+          "pin": "2",
+          "lines": [
+            1610,
+            1610
+          ]
+        },
+        {
+          "reference": "SB14",
+          "pin": "2",
+          "lines": [
+            1611,
+            1611
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "46",
+          "lines": [
+            1612,
+            1612
+          ]
+        },
+        {
+          "reference": "U30",
+          "pin": "1",
+          "lines": [
+            1613,
+            1613
+          ]
+        }
+      ]
+    },
+    {
+      "id": 154,
+      "name": "DBG.SWCLK",
+      "lines": [
+        1616,
+        1627
+      ],
+      "contacts": [
+        {
+          "reference": "CN4",
+          "pin": "6",
+          "lines": [
+            1620,
+            1620
+          ]
+        },
+        {
+          "reference": "R7",
+          "pin": "1",
+          "lines": [
+            1621,
+            1621
+          ]
+        },
+        {
+          "reference": "R50",
+          "pin": "2",
+          "lines": [
+            1622,
+            1622
+          ]
+        },
+        {
+          "reference": "SB16",
+          "pin": "2",
+          "lines": [
+            1623,
+            1623
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "49",
+          "lines": [
+            1624,
+            1624
+          ]
+        },
+        {
+          "reference": "U31",
+          "pin": "1",
+          "lines": [
+            1625,
+            1625
+          ]
+        }
+      ]
+    },
+    {
+      "id": 155,
+      "name": "DBG.MCO",
+      "lines": [
+        1628,
+        1637
+      ],
+      "contacts": [
+        {
+          "reference": "C28",
+          "pin": "2",
+          "lines": [
+            1632,
+            1632
+          ]
+        },
+        {
+          "reference": "R44",
+          "pin": "2",
+          "lines": [
+            1633,
+            1633
+          ]
+        },
+        {
+          "reference": "SB5",
+          "pin": "1",
+          "lines": [
+            1634,
+            1634
+          ]
+        },
+        {
+          "reference": "TP15",
+          "pin": "1",
+          "lines": [
+            1635,
+            1635
+          ]
+        }
+      ]
+    },
+    {
+      "id": 156,
+      "name": "DBG.JTDI",
+      "lines": [
+        1638,
+        1648
+      ],
+      "contacts": [
+        {
+          "reference": "CN4",
+          "pin": "10",
+          "lines": [
+            1642,
+            1642
+          ]
+        },
+        {
+          "reference": "R16",
+          "pin": "1",
+          "lines": [
+            1643,
+            1643
+          ]
+        },
+        {
+          "reference": "R51",
+          "pin": "2",
+          "lines": [
+            1644,
+            1644
+          ]
+        },
+        {
+          "reference": "SB18",
+          "pin": "2",
+          "lines": [
+            1645,
+            1645
+          ]
+        },
+        {
+          "reference": "U33",
+          "pin": "1",
+          "lines": [
+            1646,
+            1646
+          ]
+        }
+      ]
+    },
+    {
+      "id": 157,
+      "name": "CN10_36_GPIO",
+      "lines": [
+        1649,
+        1656
+      ],
+      "contacts": [
+        {
+          "reference": "CN10",
+          "pin": "36",
+          "lines": [
+            1653,
+            1653
+          ]
+        },
+        {
+          "reference": "SB50",
+          "pin": "2",
+          "lines": [
+            1654,
+            1654
+          ]
+        }
+      ]
+    },
+    {
+      "id": 158,
+      "name": "CN10_18_ADC",
+      "lines": [
+        1657,
+        1664
+      ],
+      "contacts": [
+        {
+          "reference": "CN10",
+          "pin": "18",
+          "lines": [
+            1661,
+            1661
+          ]
+        },
+        {
+          "reference": "SB29",
+          "pin": "2",
+          "lines": [
+            1662,
+            1662
+          ]
+        }
+      ]
+    },
+    {
+      "id": 159,
+      "name": "CN10_6_GPIO",
+      "lines": [
+        1665,
+        1673
+      ],
+      "contacts": [
+        {
+          "reference": "CN10",
+          "pin": "6",
+          "lines": [
+            1669,
+            1669
+          ]
+        },
+        {
+          "reference": "SB22",
+          "pin": "2",
+          "lines": [
+            1670,
+            1670
+          ]
+        },
+        {
+          "reference": "SB43",
+          "pin": "2",
+          "lines": [
+            1671,
+            1671
+          ]
+        }
+      ]
+    },
+    {
+      "id": 160,
+      "name": "CN10_4_GPIO",
+      "lines": [
+        1674,
+        1682
+      ],
+      "contacts": [
+        {
+          "reference": "CN10",
+          "pin": "4",
+          "lines": [
+            1678,
+            1678
+          ]
+        },
+        {
+          "reference": "SB21",
+          "pin": "2",
+          "lines": [
+            1679,
+            1679
+          ]
+        },
+        {
+          "reference": "SB38",
+          "pin": "2",
+          "lines": [
+            1680,
+            1680
+          ]
+        }
+      ]
+    },
+    {
+      "id": 161,
+      "name": "CN10_2",
+      "lines": [
+        1683,
+        1691
+      ],
+      "contacts": [
+        {
+          "reference": "CN10",
+          "pin": "2",
+          "lines": [
+            1687,
+            1687
+          ]
+        },
+        {
+          "reference": "SB19",
+          "pin": "2",
+          "lines": [
+            1688,
+            1688
+          ]
+        },
+        {
+          "reference": "SB39",
+          "pin": "2",
+          "lines": [
+            1689,
+            1689
+          ]
+        }
+      ]
+    },
+    {
+      "id": 162,
+      "name": "CN10_1",
+      "lines": [
+        1692,
+        1699
+      ],
+      "contacts": [
+        {
+          "reference": "CN10",
+          "pin": "1",
+          "lines": [
+            1696,
+            1696
+          ]
+        },
+        {
+          "reference": "SB9",
+          "pin": "2",
+          "lines": [
+            1697,
+            1697
+          ]
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "name": "CAN_P",
+      "lines": [
+        1700,
+        1709
+      ],
+      "contacts": [
+        {
+          "reference": "CN18",
+          "pin": "1",
+          "lines": [
+            1704,
+            1704
+          ]
+        },
+        {
+          "reference": "JP9",
+          "pin": "2",
+          "lines": [
+            1705,
+            1705
+          ]
+        },
+        {
+          "reference": "U7",
+          "pin": "7",
+          "lines": [
+            1706,
+            1706
+          ]
+        },
+        {
+          "reference": "U11",
+          "pin": "1",
+          "lines": [
+            1707,
+            1707
+          ]
+        }
+      ]
+    },
+    {
+      "id": 164,
+      "name": "CAN_N",
+      "lines": [
+        1710,
+        1719
+      ],
+      "contacts": [
+        {
+          "reference": "CN18",
+          "pin": "2",
+          "lines": [
+            1714,
+            1714
+          ]
+        },
+        {
+          "reference": "R29",
+          "pin": "1",
+          "lines": [
+            1715,
+            1715
+          ]
+        },
+        {
+          "reference": "U7",
+          "pin": "6",
+          "lines": [
+            1716,
+            1716
+          ]
+        },
+        {
+          "reference": "U11",
+          "pin": "2",
+          "lines": [
+            1717,
+            1717
+          ]
+        }
+      ]
+    },
+    {
+      "id": 165,
+      "name": "AREF",
+      "lines": [
+        1720,
+        1728
+      ],
+      "contacts": [
+        {
+          "reference": "CN5",
+          "pin": "8",
+          "lines": [
+            1724,
+            1724
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "7",
+          "lines": [
+            1725,
+            1725
+          ]
+        },
+        {
+          "reference": "SB13",
+          "pin": "1",
+          "lines": [
+            1726,
+            1726
+          ]
+        }
+      ]
+    },
+    {
+      "id": 166,
+      "name": "ARD_D10",
+      "lines": [
+        1729,
+        1737
+      ],
+      "contacts": [
+        {
+          "reference": "CN5",
+          "pin": "3",
+          "lines": [
+            1733,
+            1733
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "17",
+          "lines": [
+            1734,
+            1734
+          ]
+        },
+        {
+          "reference": "SB11",
+          "pin": "2",
+          "lines": [
+            1735,
+            1735
+          ]
+        }
+      ]
+    },
+    {
+      "id": 167,
+      "name": "ARD_D8",
+      "lines": [
+        1738,
+        1747
+      ],
+      "contacts": [
+        {
+          "reference": "CN5",
+          "pin": "1",
+          "lines": [
+            1742,
+            1742
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "21",
+          "lines": [
+            1743,
+            1743
+          ]
+        },
+        {
+          "reference": "SB17",
+          "pin": "2",
+          "lines": [
+            1744,
+            1744
+          ]
+        },
+        {
+          "reference": "SB41",
+          "pin": "2",
+          "lines": [
+            1745,
+            1745
+          ]
+        }
+      ]
+    },
+    {
+      "id": 168,
+      "name": "ARD_D4",
+      "lines": [
+        1748,
+        1757
+      ],
+      "contacts": [
+        {
+          "reference": "CN9",
+          "pin": "5",
+          "lines": [
+            1752,
+            1752
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "29",
+          "lines": [
+            1753,
+            1753
+          ]
+        },
+        {
+          "reference": "SB30",
+          "pin": "2",
+          "lines": [
+            1754,
+            1754
+          ]
+        },
+        {
+          "reference": "SB42",
+          "pin": "2",
+          "lines": [
+            1755,
+            1755
+          ]
+        }
+      ]
+    },
+    {
+      "id": 169,
+      "name": "ARD_D2",
+      "lines": [
+        1758,
+        1767
+      ],
+      "contacts": [
+        {
+          "reference": "CN9",
+          "pin": "3",
+          "lines": [
+            1762,
+            1762
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "33",
+          "lines": [
+            1763,
+            1763
+          ]
+        },
+        {
+          "reference": "SB15",
+          "pin": "2",
+          "lines": [
+            1764,
+            1764
+          ]
+        },
+        {
+          "reference": "SB40",
+          "pin": "2",
+          "lines": [
+            1765,
+            1765
+          ]
+        }
+      ]
+    },
+    {
+      "id": 170,
+      "name": "ARD_D1",
+      "lines": [
+        1768,
+        1777
+      ],
+      "contacts": [
+        {
+          "reference": "CN9",
+          "pin": "2",
+          "lines": [
+            1772,
+            1772
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "35",
+          "lines": [
+            1773,
+            1773
+          ]
+        },
+        {
+          "reference": "SB35",
+          "pin": "2",
+          "lines": [
+            1774,
+            1774
+          ]
+        },
+        {
+          "reference": "SB48",
+          "pin": "2",
+          "lines": [
+            1775,
+            1775
+          ]
+        }
+      ]
+    },
+    {
+      "id": 171,
+      "name": "ARD_D0",
+      "lines": [
+        1778,
+        1787
+      ],
+      "contacts": [
+        {
+          "reference": "CN9",
+          "pin": "1",
+          "lines": [
+            1782,
+            1782
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "37",
+          "lines": [
+            1783,
+            1783
+          ]
+        },
+        {
+          "reference": "SB37",
+          "pin": "2",
+          "lines": [
+            1784,
+            1784
+          ]
+        },
+        {
+          "reference": "SB49",
+          "pin": "2",
+          "lines": [
+            1785,
+            1785
+          ]
+        }
+      ]
+    },
+    {
+      "id": 172,
+      "name": "ARD_A4",
+      "lines": [
+        1788,
+        1797
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "36",
+          "lines": [
+            1792,
+            1792
+          ]
+        },
+        {
+          "reference": "CN8",
+          "pin": "5",
+          "lines": [
+            1793,
+            1793
+          ]
+        },
+        {
+          "reference": "SB27",
+          "pin": "2",
+          "lines": [
+            1794,
+            1794
+          ]
+        },
+        {
+          "reference": "SB47",
+          "pin": "2",
+          "lines": [
+            1795,
+            1795
+          ]
+        }
+      ]
+    },
+    {
+      "id": 173,
+      "name": "ARD_A2",
+      "lines": [
+        1798,
+        1807
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "32",
+          "lines": [
+            1802,
+            1802
+          ]
+        },
+        {
+          "reference": "CN8",
+          "pin": "3",
+          "lines": [
+            1803,
+            1803
+          ]
+        },
+        {
+          "reference": "SB28",
+          "pin": "2",
+          "lines": [
+            1804,
+            1804
+          ]
+        },
+        {
+          "reference": "SB45",
+          "pin": "2",
+          "lines": [
+            1805,
+            1805
+          ]
+        }
+      ]
+    },
+    {
+      "id": 174,
+      "name": "AGND",
+      "lines": [
+        1808,
+        1816
+      ],
+      "contacts": [
+        {
+          "reference": "CN10",
+          "pin": "32",
+          "lines": [
+            1812,
+            1812
+          ]
+        },
+        {
+          "reference": "SB31",
+          "pin": "2",
+          "lines": [
+            1813,
+            1813
+          ]
+        },
+        {
+          "reference": "U1",
+          "pin": "12",
+          "lines": [
+            1814,
+            1814
+          ]
+        }
+      ]
+    },
+    {
+      "id": 175,
+      "name": "5V_VIN",
+      "lines": [
+        1817,
+        1828
+      ],
+      "contacts": [
+        {
+          "reference": "C2",
+          "pin": "2",
+          "lines": [
+            1821,
+            1821
+          ]
+        },
+        {
+          "reference": "JP1",
+          "pin": "3",
+          "lines": [
+            1822,
+            1822
+          ]
+        },
+        {
+          "reference": "R5",
+          "pin": "2",
+          "lines": [
+            1823,
+            1823
+          ]
+        },
+        {
+          "reference": "TP2",
+          "pin": "1",
+          "lines": [
+            1824,
+            1824
+          ]
+        },
+        {
+          "reference": "U5",
+          "pin": "2",
+          "lines": [
+            1825,
+            1825
+          ]
+        },
+        {
+          "reference": "U5",
+          "pin": "4",
+          "lines": [
+            1826,
+            1826
+          ]
+        }
+      ]
+    },
+    {
+      "id": 176,
+      "name": "5V_USB_SNK",
+      "lines": [
+        1829,
+        1840
+      ],
+      "contacts": [
+        {
+          "reference": "JP1",
+          "pin": "7",
+          "lines": [
+            1833,
+            1833
+          ]
+        },
+        {
+          "reference": "R19",
+          "pin": "1",
+          "lines": [
+            1834,
+            1834
+          ]
+        },
+        {
+          "reference": "R21",
+          "pin": "2",
+          "lines": [
+            1835,
+            1835
+          ]
+        },
+        {
+          "reference": "R23",
+          "pin": "2",
+          "lines": [
+            1836,
+            1836
+          ]
+        },
+        {
+          "reference": "U8",
+          "pin": "5",
+          "lines": [
+            1837,
+            1837
+          ]
+        },
+        {
+          "reference": "U8",
+          "pin": "6",
+          "lines": [
+            1838,
+            1838
+          ]
+        }
+      ]
+    },
+    {
+      "id": 177,
+      "name": "5V_STLK",
+      "lines": [
+        1841,
+        1854
+      ],
+      "contacts": [
+        {
+          "reference": "C35",
+          "pin": "2",
+          "lines": [
+            1845,
+            1845
+          ]
+        },
+        {
+          "reference": "C39",
+          "pin": "2",
+          "lines": [
+            1846,
+            1846
+          ]
+        },
+        {
+          "reference": "CN10",
+          "pin": "8",
+          "lines": [
+            1847,
+            1847
+          ]
+        },
+        {
+          "reference": "JP1",
+          "pin": "1",
+          "lines": [
+            1848,
+            1848
+          ]
+        },
+        {
+          "reference": "R62",
+          "pin": "1",
+          "lines": [
+            1849,
+            1849
+          ]
+        },
+        {
+          "reference": "U16",
+          "pin": "5",
+          "lines": [
+            1850,
+            1850
+          ]
+        },
+        {
+          "reference": "U16",
+          "pin": "6",
+          "lines": [
+            1851,
+            1851
+          ]
+        },
+        {
+          "reference": "U17",
+          "pin": "1",
+          "lines": [
+            1852,
+            1852
+          ]
+        }
+      ]
+    },
+    {
+      "id": 178,
+      "name": "5V_EXT",
+      "lines": [
+        1855,
+        1862
+      ],
+      "contacts": [
+        {
+          "reference": "CN7",
+          "pin": "6",
+          "lines": [
+            1859,
+            1859
+          ]
+        },
+        {
+          "reference": "JP1",
+          "pin": "5",
+          "lines": [
+            1860,
+            1860
+          ]
+        }
+      ]
+    },
+    {
+      "id": 179,
+      "name": "5V",
+      "lines": [
+        1863,
+        1885
+      ],
+      "contacts": [
+        {
+          "reference": "C6",
+          "pin": "1",
+          "lines": [
+            1867,
+            1867
+          ]
+        },
+        {
+          "reference": "C7",
+          "pin": "2",
+          "lines": [
+            1868,
+            1868
+          ]
+        },
+        {
+          "reference": "C23",
+          "pin": "1",
+          "lines": [
+            1869,
+            1869
+          ]
+        },
+        {
+          "reference": "CN6",
+          "pin": "5",
+          "lines": [
+            1870,
+            1870
+          ]
+        },
+        {
+          "reference": "CN7",
+          "pin": "18",
+          "lines": [
+            1871,
+            1871
+          ]
+        },
+        {
+          "reference": "D2",
+          "pin": "1",
+          "lines": [
+            1872,
+            1872
+          ]
+        },
+        {
+          "reference": "JP1",
+          "pin": "2",
+          "lines": [
+            1873,
+            1873
+          ]
+        },
+        {
+          "reference": "JP1",
+          "pin": "4",
+          "lines": [
+            1874,
+            1874
+          ]
+        },
+        {
+          "reference": "JP1",
+          "pin": "6",
+          "lines": [
+            1875,
+            1875
+          ]
+        },
+        {
+          "reference": "JP1",
+          "pin": "8",
+          "lines": [
+            1876,
+            1876
+          ]
+        },
+        {
+          "reference": "JP2",
+          "pin": "1",
+          "lines": [
+            1877,
+            1877
+          ]
+        },
+        {
+          "reference": "R11",
+          "pin": "2",
+          "lines": [
+            1878,
+            1878
+          ]
+        },
+        {
+          "reference": "R54",
+          "pin": "2",
+          "lines": [
+            1879,
+            1879
+          ]
+        },
+        {
+          "reference": "SB51",
+          "pin": "1",
+          "lines": [
+            1880,
+            1880
+          ]
+        },
+        {
+          "reference": "U6",
+          "pin": "1",
+          "lines": [
+            1881,
+            1881
+          ]
+        },
+        {
+          "reference": "U6",
+          "pin": "6",
+          "lines": [
+            1882,
+            1882
+          ]
+        },
+        {
+          "reference": "U7",
+          "pin": "3",
+          "lines": [
+            1883,
+            1883
+          ]
+        }
+      ]
+    },
+    {
+      "id": 180,
+      "name": "3V3_STLK",
+      "lines": [
+        1886,
+        1934
+      ],
+      "contacts": [
+        {
+          "reference": "C44",
+          "pin": "1",
+          "lines": [
+            1890,
+            1890
+          ]
+        },
+        {
+          "reference": "C45",
+          "pin": "1",
+          "lines": [
+            1891,
+            1891
+          ]
+        },
+        {
+          "reference": "C46",
+          "pin": "1",
+          "lines": [
+            1892,
+            1892
+          ]
+        },
+        {
+          "reference": "C47",
+          "pin": "1",
+          "lines": [
+            1893,
+            1893
+          ]
+        },
+        {
+          "reference": "C48",
+          "pin": "1",
+          "lines": [
+            1894,
+            1894
+          ]
+        },
+        {
+          "reference": "C49",
+          "pin": "1",
+          "lines": [
+            1895,
+            1895
+          ]
+        },
+        {
+          "reference": "C50",
+          "pin": "1",
+          "lines": [
+            1896,
+            1896
+          ]
+        },
+        {
+          "reference": "C51",
+          "pin": "1",
+          "lines": [
+            1897,
+            1897
+          ]
+        },
+        {
+          "reference": "C52",
+          "pin": "1",
+          "lines": [
+            1898,
+            1898
+          ]
+        },
+        {
+          "reference": "C54",
+          "pin": "2",
+          "lines": [
+            1899,
+            1899
+          ]
+        },
+        {
+          "reference": "C55",
+          "pin": "1",
+          "lines": [
+            1900,
+            1900
+          ]
+        },
+        {
+          "reference": "C56",
+          "pin": "1",
+          "lines": [
+            1901,
+            1901
+          ]
+        },
+        {
+          "reference": "C57",
+          "pin": "1",
+          "lines": [
+            1902,
+            1902
+          ]
+        },
+        {
+          "reference": "C58",
+          "pin": "1",
+          "lines": [
+            1903,
+            1903
+          ]
+        },
+        {
+          "reference": "C59",
+          "pin": "1",
+          "lines": [
+            1904,
+            1904
+          ]
+        },
+        {
+          "reference": "C60",
+          "pin": "1",
+          "lines": [
+            1905,
+            1905
+          ]
+        },
+        {
+          "reference": "C61",
+          "pin": "1",
+          "lines": [
+            1906,
+            1906
+          ]
+        },
+        {
+          "reference": "C62",
+          "pin": "1",
+          "lines": [
+            1907,
+            1907
+          ]
+        },
+        {
+          "reference": "CN17",
+          "pin": "1",
+          "lines": [
+            1908,
+            1908
+          ]
+        },
+        {
+          "reference": "LD4",
+          "pin": "4",
+          "lines": [
+            1909,
+            1909
+          ]
+        },
+        {
+          "reference": "LD6",
+          "pin": "4",
+          "lines": [
+            1910,
+            1910
+          ]
+        },
+        {
+          "reference": "R60",
+          "pin": "2",
+          "lines": [
+            1911,
+            1911
+          ]
+        },
+        {
+          "reference": "R61",
+          "pin": "2",
+          "lines": [
+            1912,
+            1912
+          ]
+        },
+        {
+          "reference": "R71",
+          "pin": "1",
+          "lines": [
+            1913,
+            1913
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "C1",
+          "lines": [
+            1914,
+            1914
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "C5",
+          "lines": [
+            1915,
+            1915
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "C6",
+          "lines": [
+            1916,
+            1916
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "C7",
+          "lines": [
+            1917,
+            1917
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "C8",
+          "lines": [
+            1918,
+            1918
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "C9",
+          "lines": [
+            1919,
+            1919
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "F3",
+          "lines": [
+            1920,
+            1920
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "G3",
+          "lines": [
+            1921,
+            1921
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "G13",
+          "lines": [
+            1922,
+            1922
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "H13",
+          "lines": [
+            1923,
+            1923
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "J12",
+          "lines": [
+            1924,
+            1924
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "J13",
+          "lines": [
+            1925,
+            1925
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "K4",
+          "lines": [
+            1926,
+            1926
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "N8",
+          "lines": [
+            1927,
+            1927
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "N9",
+          "lines": [
+            1928,
+            1928
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "N10",
+          "lines": [
+            1929,
+            1929
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "P1",
+          "lines": [
+            1930,
+            1930
+          ]
+        },
+        {
+          "reference": "U13",
+          "pin": "R1",
+          "lines": [
+            1931,
+            1931
+          ]
+        },
+        {
+          "reference": "U18",
+          "pin": "1",
+          "lines": [
+            1932,
+            1932
+          ]
+        }
+      ]
+    },
+    {
+      "id": 181,
+      "name": "3V3",
+      "lines": [
+        1935,
+        1965
+      ],
+      "contacts": [
+        {
+          "reference": "B1",
+          "pin": "3",
+          "lines": [
+            1939,
+            1939
+          ]
+        },
+        {
+          "reference": "B1",
+          "pin": "4",
+          "lines": [
+            1940,
+            1940
+          ]
+        },
+        {
+          "reference": "B3",
+          "pin": "2",
+          "lines": [
+            1941,
+            1941
+          ]
+        },
+        {
+          "reference": "B3",
+          "pin": "4",
+          "lines": [
+            1942,
+            1942
+          ]
+        },
+        {
+          "reference": "C25",
+          "pin": "1",
+          "lines": [
+            1943,
+            1943
+          ]
+        },
+        {
+          "reference": "CN4",
+          "pin": "3",
+          "lines": [
+            1944,
+            1944
+          ]
+        },
+        {
+          "reference": "CN6",
+          "pin": "2",
+          "lines": [
+            1945,
+            1945
+          ]
+        },
+        {
+          "reference": "CN6",
+          "pin": "4",
+          "lines": [
+            1946,
+            1946
+          ]
+        },
+        {
+          "reference": "CN7",
+          "pin": "5",
+          "lines": [
+            1947,
+            1947
+          ]
+        },
+        {
+          "reference": "CN7",
+          "pin": "12",
+          "lines": [
+            1948,
+            1948
+          ]
+        },
+        {
+          "reference": "CN7",
+          "pin": "16",
+          "lines": [
+            1949,
+            1949
+          ]
+        },
+        {
+          "reference": "JP5",
+          "pin": "1",
+          "lines": [
+            1950,
+            1950
+          ]
+        },
+        {
+          "reference": "Q2",
+          "pin": "1",
+          "lines": [
+            1951,
+            1951
+          ]
+        },
+        {
+          "reference": "Q3",
+          "pin": "1",
+          "lines": [
+            1952,
+            1952
+          ]
+        },
+        {
+          "reference": "R6",
+          "pin": "2",
+          "lines": [
+            1953,
+            1953
+          ]
+        },
+        {
+          "reference": "R20",
+          "pin": "2",
+          "lines": [
+            1954,
+            1954
+          ]
+        },
+        {
+          "reference": "R24",
+          "pin": "2",
+          "lines": [
+            1955,
+            1955
+          ]
+        },
+        {
+          "reference": "R25",
+          "pin": "1",
+          "lines": [
+            1956,
+            1956
+          ]
+        },
+        {
+          "reference": "R34",
+          "pin": "1",
+          "lines": [
+            1957,
+            1957
+          ]
+        },
+        {
+          "reference": "R36",
+          "pin": "2",
+          "lines": [
+            1958,
+            1958
+          ]
+        },
+        {
+          "reference": "R58",
+          "pin": "2",
+          "lines": [
+            1959,
+            1959
+          ]
+        },
+        {
+          "reference": "SB7",
+          "pin": "2",
+          "lines": [
+            1960,
+            1960
+          ]
+        },
+        {
+          "reference": "TP1",
+          "pin": "1",
+          "lines": [
+            1961,
+            1961
+          ]
+        },
+        {
+          "reference": "U7",
+          "pin": "5",
+          "lines": [
+            1962,
+            1962
+          ]
+        },
+        {
+          "reference": "U38",
+          "pin": "1",
+          "lines": [
+            1963,
+            1963
+          ]
+        }
+      ]
+    }
+  ]
+}

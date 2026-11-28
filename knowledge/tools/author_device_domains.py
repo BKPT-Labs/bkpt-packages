@@ -89,6 +89,17 @@ def description_blocks(source):
     return blocks
 
 
+def physical_positions(bonds, gpio_pads):
+    """Map copper positions only where a configurable pad has exclusive bonding."""
+    positions = {}
+    for bond in bonds:
+        position, pad = bond["position"], bond["pad"]
+        previous = positions.setdefault(position, pad)
+        if previous != pad and (previous in gpio_pads or pad in gpio_pads):
+            raise SystemExit(f"firmware allocation cannot represent shared package position {position} with GPIO")
+    return positions
+
+
 class Domains:
     def __init__(self, graph, sources, inventory_config, config, source_root):
         self.graph, self.sources, self.config = graph, sources, config
@@ -125,9 +136,15 @@ class Domains:
         for _, _, value, name in inventory.children(pinout, "die_pads"):
             if value["type"] == "gpio":
                 self.pads[name] = value
-        self.positions = {}
-        for _, _, value, _ in inventory.children(pinout, "bonds"):
-            self.positions.setdefault(value["position"], value["die_pad"])
+        if "physical_chip" in config:
+            chip = config["physical_chip"]
+            if chip["source"]["sha256"] != find(self.value["sources"], pinout.id)["sha256"]:
+                raise SystemExit("the physical chip and firmware target pin different pinout bytes")
+            self.positions = physical_positions(chip["bonds"], self.pads)
+        else:
+            self.positions = {}
+            for _, _, value, _ in inventory.children(pinout, "bonds"):
+                self.positions.setdefault(value["position"], value["die_pad"])
         self.signals = [value for _, _, value, _ in inventory.children(pinout, "signals")]
         self.blocks = None
         self.unbonded = set()
@@ -298,7 +315,16 @@ class Domains:
         netlist = self.sources[spec["source"]]
         passive = re.compile(spec["passive_members"])
         nets = {}
-        for start, end, value, _ in inventory.children(netlist, "nets"):
+        if "physical_board" in self.config:
+            physical = self.config["physical_board"]
+            if (physical["source"]["sha256"] != find(self.value["sources"], spec["source"])["sha256"]
+                    or physical["device"]["device_reference"] != spec["device_reference"]):
+                raise SystemExit("the PCB definition and board policy name different hardware")
+            rows = ((n["lines"][0], n["lines"][1], {"netLabel": n["name"], "net": n["contacts"]}, None)
+                    for n in physical["nets"])
+        else:
+            rows = inventory.children(netlist, "nets")
+        for start, end, value, _ in rows:
             for member in value["net"]:
                 if member["reference"] != spec["device_reference"]:
                     continue

@@ -91,6 +91,18 @@ class PackageGraph(unittest.TestCase):
         with self.assertRaises(SystemExit):
             subject.package(self.graph, self.folder, self.sources)
 
+    def test_publishing_a_target_preserves_the_standalone_chip(self):
+        manifest = self.folder / "knowledge-pack.json"
+        pack = json.loads(manifest.read_bytes())
+        chip = b'{"schema":"bkpt.physical-chip/1"}\n'
+        (self.folder / "graph.json").write_bytes(chip)
+        pack["inputs"]["physical_chip"] = {"path": "graph.json", "sha256": subject.sha256(chip)}
+        pack["inputs"]["architecture"]["path"] = "composed/graph.json"
+        manifest.write_text(json.dumps(pack), encoding="utf-8")
+        subject.package(self.graph, self.folder, self.sources)
+        self.assertEqual((self.folder / "graph.json").read_bytes(), chip)
+        self.assertEqual((self.folder / "composed/graph.json").read_bytes(), self.graph.read_bytes())
+
 
 if __name__ == "__main__":
     unittest.main()

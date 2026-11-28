@@ -29,8 +29,12 @@ the firmware knowledge migration.
 
 ## One graph per chip
 
-A knowledge package holds one capability graph, `knowledge/<pack>/graph.json`,
-updated in place; `main` holds the latest. No folder or file is named after a
+A package manifest names its reviewed firmware target in `inputs.architecture`
+and the matching review in `inputs.architecture_review`. In C5 these are under
+`composed/`. C5's root `graph.json` holds the standalone packaged chip, and
+`inputs.physical_boards` names the PCB definitions that join to it. Generate
+these physical files with `knowledge/tools/physical_graph.py`. Legacy packages
+keep the reviewed target at the root. No folder or file is named after a
 review step or an iteration, and no older graph is kept in the tree: read one
 from history with `git show <commit>:<path>` or by its blob. The layer the
 generators start from is read that way too (`imports/device-inventory.json`

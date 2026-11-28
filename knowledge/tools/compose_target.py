@@ -38,6 +38,7 @@ import author_capability_briefs as briefs  # noqa: E402
 import author_device_clocks as clocks  # noqa: E402
 import author_device_domains as domains  # noqa: E402
 import author_device_inventory as inventory  # noqa: E402
+import physical_graph  # noqa: E402
 import target_support as support  # noqa: E402
 
 SECTIONS = ("targets", "resources", "edges", "capabilities", "implementations")
@@ -462,6 +463,13 @@ def compose(recipe_path: pathlib.Path, source_root: pathlib.Path):
     board = load(folder / recipe["board"])
     apply_board(config, board, {source["id"] for source in base["sources"]})
     target = next(record for record in base["targets"] if record["id"] == inventory_config["target"])
+    if "physical" in recipe:
+        try:
+            chip, pcb = physical_graph.composition(folder.parent, target, source_root, recipe["physical"])
+        except (OSError, KeyError, ValueError) as error:
+            raise SystemExit(f"cannot compose the selected physical definitions: {error}") from error
+        config["physical_chip"] = chip
+        config["physical_board"] = pcb
     record = load(folder / recipe["foundation"]) if "foundation" in recipe else None
     buildable = foundation(target, inventory_config, recipe, config, source_root, record)
     board_statements(record, board, source_root)

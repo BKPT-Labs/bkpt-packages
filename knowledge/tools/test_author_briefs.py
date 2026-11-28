@@ -120,7 +120,7 @@ class Briefs(unittest.TestCase):
         # Every capability of the package graph carries the brief of the family
         # configuration, every brief passes the rules, and every recipe names it.
         family = json.loads((KNOWLEDGE / "stm32c5/imports/capability-briefs.json").read_text(encoding="utf-8"))
-        value = json.loads((KNOWLEDGE / "stm32c5/graph.json").read_text(encoding="utf-8"))
+        value = json.loads((KNOWLEDGE / "stm32c5/composed/graph.json").read_text(encoding="utf-8"))
         self.assertEqual(value["schema"], 6)
         self.assertEqual({c["id"]: c["brief"] for c in value["capabilities"]},
                          {entry["capability"]: entry["brief"] for entry in family["briefs"]})

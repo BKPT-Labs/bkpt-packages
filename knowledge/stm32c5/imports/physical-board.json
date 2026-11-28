@@ -1,0 +1,12 @@
+{
+  "kind": "board",
+  "board": "NUCLEO-C542RC",
+  "pcb": "MB2213",
+  "revision": "B02",
+  "part": "STM32C542RCT6",
+  "package": "LQFP64",
+  "device_reference": "U1",
+  "netlist": "board-nets",
+  "bom": "board-bom",
+  "catalog_sources": "firmware/sources"
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "chip",
+  "part": "STM32C542RCT6",
+  "package": "LQFP64",
+  "pinout": "pinout",
+  "device_pack": "dfp",
+  "catalog_sources": "firmware/sources"
+}

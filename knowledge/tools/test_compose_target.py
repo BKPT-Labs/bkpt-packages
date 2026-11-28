@@ -708,14 +708,13 @@ class Boards(unittest.TestCase):
             self.assertEqual(inventory.sha256(inventory.encoded(graph)), expected, name)
 
     def test_the_package_graph_is_what_its_recipe_composes_to(self):
-        # One graph per chip: the file in the tree is the composition of the
-        # package's own target, and the manifest names it by that hash.
+        # Firmware clients consume the exact reviewed target named by the manifest.
         knowledge = pathlib.Path(__file__).resolve().parents[1]
         expected = self.COMPOSED["stm32c5/targets/nucleo-c542rc.json"]
-        self.assertEqual(inventory.sha256((knowledge / "stm32c5/graph.json").read_bytes()), expected)
+        self.assertEqual(inventory.sha256((knowledge / "stm32c5/composed/graph.json").read_bytes()), expected)
         pack = compose.load(knowledge / "stm32c5/knowledge-pack.json")
-        self.assertEqual(pack["inputs"]["architecture"], {"path": "graph.json", "sha256": expected})
-        graph = compose.load(knowledge / "stm32c5/graph.json")
+        self.assertEqual(pack["inputs"]["architecture"], {"path": "composed/graph.json", "sha256": expected})
+        graph = compose.load(knowledge / "stm32c5/composed/graph.json")
         self.assertEqual(pack["coverage"]["capability_count"], len(graph["capabilities"]))
         # A role's earlier domain names a revision before the package's.
         named = [entry["through"] for capability in graph["capabilities"] for role in capability["roles"] for entry in role.get("earlier", [])]

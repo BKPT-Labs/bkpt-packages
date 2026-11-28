@@ -28,7 +28,7 @@ that states the profile.
 configuration, so a graph composed from its layers holds the same records.
 The command line runs the stage alone on a graph that does not hold them yet:
 
-    python author_device_clocks.py --graph stm32c5/graph.json \
+    python author_device_clocks.py --graph stm32c5/composed/graph.json \
         --inventory stm32c5/imports/device-inventory.json \
         --config stm32c5/imports/device-clocks.json --source-root ROOT --out NEW.json
 """
@@ -1341,7 +1341,7 @@ def main():
     """Run the stage on a graph that does not hold its records yet."""
     import argparse
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--graph", type=pathlib.Path, required=True, help="the graph to extend, for example stm32c5/graph.json")
+    parser.add_argument("--graph", type=pathlib.Path, required=True, help="the graph to extend, for example stm32c5/composed/graph.json")
     parser.add_argument("--inventory", type=pathlib.Path, required=True, help="the family's inventory configuration")
     parser.add_argument("--config", type=pathlib.Path, required=True, help="the family's clocks configuration")
     parser.add_argument("--source-root", type=pathlib.Path, required=True)

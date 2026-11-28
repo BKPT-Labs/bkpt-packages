@@ -35,8 +35,10 @@ Using `stm32c5/` as the example:
 | Path | Contents |
 | --- | --- |
 | `knowledge-pack.json` | The package manifest: target identity, input files with their hashes, and declared coverage |
-| `graph.json` | The capability graph of the chip: one file, updated in place. An older graph is in the repository's history, not in the tree |
-| `graph.review.json` | The review record that binds the graph's exact bytes |
+| `graph.json` | Standalone physical chip definition with package bonds, GPIO aliases, possible signal routes and a reference to the device descriptors |
+| `boards/nucleo-c542rc.physical.json` | MB2213 B02 copper nets and component contacts. The board places the orderable part at U1 |
+| `composed/graph.json` | Firmware capability target, including the board's occupancy, SDK, foundation and policy |
+| `composed/graph.review.json` | Review bound to the exact composed firmware target bytes |
 | `foundation-manifest.json` | The manifest of the project foundation the graph builds on |
 | `catalog/` | BKPT-authored knowledge and import declarations, component source and templates |
 | `imports/` | Declarations that pin the manufacturer device descriptors and driver packs the package was derived from |
@@ -85,6 +87,11 @@ and to the locations of the SDK. The package manifest names the catalogs it is
 meant to produce. It does not install anything by itself, and there is no
 automatic package installer yet.
 
+Physical traces retain every die pad on a shared package position. The current
+firmware allocator models one configurable pad per position. When composing a
+physical definition with a GPIO and another pad on the same position, it reports
+the position and stops before assigning independent resources to shared copper.
+
 The graph changes in place and the branch `main` holds the latest one. A review
 record binds exact bytes, so a changed graph needs a new review before it is
 merged, and the record beside it is replaced with it. A source a graph cites
@@ -106,7 +113,8 @@ the lines it came from.
 | `compose_target.py` | Builds one target from layers that vary independently: the reviewed graph, the part and its package descriptor, and the board as its own file (from a netlist, or declared by its owner). Facts tied to the old part, package or board are relocated, replaced or dropped by a decision the recipe states |
 | `target_support.py` | Gives a composed target what it needs besides its graph: a project foundation derived from the reviewed base under the identity of its own part and board, and an entry for the board in the knowledge corpus. Both come from the recipe; the foundation's files are the base's, checked by hash while they are copied |
 | `descriptor.py` | Reads a manufacturer JSON descriptor while keeping the lines of every value, so a derived record can cite them |
-| `package_graph.py` | Writes a generated graph into a package as its `graph.json`, with the list of every source it pins, and updates the manifest. BKPT-authored sources are copied in; manufacturer sources are listed by hash only |
+| `physical_graph.py` | Generates a standalone chip or PCB definition from an import recipe. The device pack binds the orderable part to its pinout. The board's bill of materials places the part at its reference designator. |
+| `package_graph.py` | Publishes the generated firmware target in the manifest's architecture slot and records its pinned sources. Packages with a standalone chip store the target and its review under `composed/`. |
 | `test_author_device.py`, `test_author_clocks.py`, `test_author_briefs.py`, `test_compose_target.py`, `test_package_graph.py` | Checks for the tools on small synthetic sources |
 
 A capability covers a peripheral class, not a list of instance names. A class is a
@@ -302,9 +310,9 @@ cites line by line. A rule that is BKPT's own decision, such as which pads may b
 allocated, lives in that policy text and is cited as policy, never as a
 manufacturer statement.
 
-`stm32c5/graph.json` is the graph for the STM32C542 on the NUCLEO-C542RC:
+`stm32c5/composed/graph.json` is the firmware target for the STM32C542 on the NUCLEO-C542RC:
 25 capability profiles at pack revision 6, written in graph schema 6 under
-policy version 9 and clock policy version 5. `graph.review.json` names the
+policy version 9 and clock policy version 5. `composed/graph.review.json` names the
 exact bytes its reviews passed, and `inputs.architecture` in the manifest
 names the graph with its hash; the tool tests fail when the two disagree.
 The graphs of revision 1 (14 profiles), revision 2 (17 profiles) and

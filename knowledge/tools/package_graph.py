@@ -1,11 +1,8 @@
 # SPDX-License-Identifier: LicenseRef-BKPT-Proprietary
-"""Write a generated graph into a knowledge package as the package's graph.
+"""Publish a generated firmware target in its package's architecture slot.
 
-A package holds one graph per chip, `graph.json`. Beside it stand the list of
-every source the graph pins (`source-inputs.json`), the foundation manifest it
-builds on (`foundation-manifest.json`) and the review record that binds its
-bytes (`graph.review.json`). The graph is updated in place: an older graph is
-in the repository's history, not in the tree.
+When a package declares a standalone physical chip, the solver target and its
+review live under composed/. Legacy packages keep these files at the root.
 
 Sources BKPT authored are copied into the package so the graph can be rebuilt
 from it; manufacturer sources are only listed by path and hash and are never
@@ -54,6 +51,13 @@ def package(graph_path: pathlib.Path, folder: pathlib.Path, source_root: pathlib
     manifest_path = folder / MANIFEST
     original = manifest_path.read_bytes().decode("utf-8")
     pack = json.loads(original)
+    directory = pathlib.Path("composed") if "physical_chip" in pack["inputs"] else pathlib.Path()
+    architecture_path = (directory / GRAPH).as_posix()
+    review_name = (directory / REVIEW).as_posix()
+    if "architecture" in pack["inputs"] and pack["inputs"]["architecture"]["path"] != architecture_path:
+        raise SystemExit("architecture path differs from the declared package layout")
+    if pack["inputs"].get("architecture_review", {"path": review_name})["path"] != review_name:
+        raise SystemExit("review path differs from the declared package layout")
     if revision is not None and revision < pack["revision"]:
         raise SystemExit(f"revision {revision} is older than the package's {pack['revision']}")
 
@@ -75,18 +79,19 @@ def package(graph_path: pathlib.Path, folder: pathlib.Path, source_root: pathlib
         else:
             inputs["external"].append(record)
 
-    (folder / GRAPH).write_bytes(data)
+    (folder / directory).mkdir(exist_ok=True)
+    (folder / architecture_path).write_bytes(data)
     (folder / INPUTS).write_text(json.dumps(inputs, indent=2) + "\n", encoding="utf-8", newline="\n")
     for path, packaged in copies:
         packaged.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, packaged)
     if review is not None:
-        (folder / REVIEW).write_bytes(review)
-    on_disk = folder / REVIEW
+        (folder / review_name).write_bytes(review)
+    on_disk = folder / review_name
     bound = on_disk.exists() and json.loads(on_disk.read_text(encoding="utf-8")).get("bundle_sha256") == sha256(data)
-    pack["inputs"]["architecture"] = {"path": GRAPH, "sha256": sha256(data)}
+    pack["inputs"]["architecture"] = {"path": architecture_path, "sha256": sha256(data)}
     if on_disk.exists():
-        pack["inputs"]["architecture_review"] = {"path": REVIEW, "sha256": sha256(on_disk.read_bytes())}
+        pack["inputs"]["architecture_review"] = {"path": review_name, "sha256": sha256(on_disk.read_bytes())}
     pack["coverage"]["capability_count"] = len(graph["capabilities"])
     if revision is not None:
         pack["revision"] = revision
@@ -97,7 +102,7 @@ def package(graph_path: pathlib.Path, folder: pathlib.Path, source_root: pathlib
     kept = folder / "sources"
     uncited = sorted(path.relative_to(folder).as_posix() for path in kept.rglob("*")
                      if path.is_file() and path.relative_to(folder).as_posix() not in cited) if kept.is_dir() else []
-    return {"graph": str(folder / GRAPH), "sha256": sha256(data), "capabilities": len(graph["capabilities"]),
+    return {"graph": str(folder / architecture_path), "sha256": sha256(data), "capabilities": len(graph["capabilities"]),
             "owned": len(inputs["owned"]), "external": len(inputs["external"]), "copied": len(copies),
             "review_binds_the_graph": bound, "revision": pack["revision"],
             "package_sources_the_graph_does_not_cite": uncited}
