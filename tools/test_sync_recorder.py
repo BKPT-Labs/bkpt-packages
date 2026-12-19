@@ -70,6 +70,27 @@ class RecorderSyncTests(unittest.TestCase):
                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             return sync.main()
 
+    def test_embassy_sources_ship_without_local_cargo_outputs(self):
+        with (self.recorder / "core/ViewAlyzerConfig.h").open("a") as config:
+            config.write("#define VA_RTOS_EMBASSY 5\n")
+        adapter = self.recorder / "embassy"
+        expected = {"Cargo.toml", "src/lib.rs", "VA_Adapter_Embassy.c", "VA_EmbassyConfig.h", "README.md"}
+        for name in expected | {"target/debug/local.exe", "Cargo.lock"}:
+            path = adapter / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(name.encode())
+        self.assertEqual(self.run_sync(), 0)
+        self.assertEqual(set(snapshot(self.package / "recorder/embassy")), expected)
+        manifest = json.loads((self.package / "manifest.json").read_text())
+        self.assertEqual({f for f in manifest["package"]["files"] if f.startswith("recorder/embassy/")},
+                         {"recorder/embassy/" + name for name in expected})
+        self.assertEqual(self.run_sync("--check"), 0)
+        (adapter / "target/generated.c").write_bytes(b"local")
+        for required in ("src/lib.rs", "VA_Adapter_Embassy.c"):
+            (adapter / required).unlink()
+            self.assertNotEqual(self.run_sync(), 0)
+            (adapter / required).write_bytes(required.encode())
+
     def test_all_adapters_nested_assembly_and_templates_ship(self):
         self.assertEqual(self.run_sync(), 0)
         manifest = json.loads((self.package / "manifest.json").read_text())

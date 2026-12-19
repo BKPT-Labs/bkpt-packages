@@ -36,7 +36,7 @@ DEFAULT_SOURCE = REPO_ROOT.parent / "ViewAlyzer"
 
 # Embedded-target trees only; anything else in the recorder dir never
 # ships to firmware projects.
-EMBEDDED_TREES = ("core", "freertos", "rtx5", "threadx", "zephyr")
+EMBEDDED_TREES = ("core", "embassy", "freertos", "rtx5", "threadx", "zephyr")
 # These directories are intentionally outside the firmware component. Any new
 # directory must be classified here before release; never silently omit a port.
 NON_EMBEDDED_TREES = ("docs",)
@@ -105,6 +105,9 @@ def _source_files(src_recorder: Path) -> list[tuple[Path, str]]:
             if adapter == "NONE":
                 continue
             tree = adapter.lower()
+            if tree == "embassy" and not all((src_recorder / tree / name).is_file() for name in (
+                    "Cargo.toml", "src/lib.rs", "VA_Adapter_Embassy.c", "VA_EmbassyConfig.h")):
+                raise ValueError("advertised Embassy adapter is incomplete")
             if tree not in EMBEDDED_TREES or not any((src_recorder / tree).rglob("*.c")):
                 raise ValueError(f"advertised recorder adapter is missing or unclassified: {tree}")
     files = []
@@ -113,7 +116,10 @@ def _source_files(src_recorder: Path) -> list[tuple[Path, str]]:
         # Missing optional adapters allow older recorder releases to be checked.
         if not src.exists():
             continue
-        entries = list(src.rglob("*"))
+        # The Rust library creates local build products inside the adapter.
+        entries = [p for child in src.iterdir()
+                   if tree != "embassy" or child.name not in ("target", "Cargo.lock")
+                   for p in (child, *child.rglob("*"))]
         if src.is_symlink() or any(p.is_symlink() for p in entries):
             raise ValueError(f"recorder tree contains a symbolic link: {tree}")
         for f in sorted((p for p in entries if p.is_file()),

@@ -1,0 +1,10 @@
+[package]
+name = "viewalyzer-embassy"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+embassy-executor = { git = "https://github.com/embassy-rs/embassy.git", rev = "aedfadc3db30054b41928ceb1c6d8a848cafb022", features = ["trace", "metadata-name"] }
+embassy-sync = { git = "https://github.com/embassy-rs/embassy.git", rev = "aedfadc3db30054b41928ceb1c6d8a848cafb022" }
+embassy-time = { git = "https://github.com/embassy-rs/embassy.git", rev = "aedfadc3db30054b41928ceb1c6d8a848cafb022" }

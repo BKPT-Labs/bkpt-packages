@@ -1548,6 +1548,8 @@ void VA_EmitSetupBundle(void)
     VA_ATOMIC(_va_send_setup_packet(VA_SETUP_OS_INFO, 0, "ThreadX"));
 #elif (VA_RTOS_SELECT == VA_RTOS_RTX5)
     VA_ATOMIC(_va_send_setup_packet(VA_SETUP_OS_INFO, 0, "RTX5"));
+#elif (VA_RTOS_SELECT == VA_RTOS_EMBASSY)
+    VA_ATOMIC(_va_send_setup_packet(VA_SETUP_OS_INFO, 0, "Embassy"));
 #else
     VA_ATOMIC(_va_send_setup_packet(VA_SETUP_OS_INFO, 0, "BareMetal"));
 #endif
@@ -4061,6 +4063,8 @@ void VA_Init(uint32_t cpu_freq)
     _va_send_setup_packet(VA_SETUP_OS_INFO, 0, "ThreadX");
 #elif (VA_RTOS_SELECT == VA_RTOS_RTX5)
     _va_send_setup_packet(VA_SETUP_OS_INFO, 0, "RTX5");
+#elif (VA_RTOS_SELECT == VA_RTOS_EMBASSY)
+    _va_send_setup_packet(VA_SETUP_OS_INFO, 0, "Embassy");
 #else
     _va_send_setup_packet(VA_SETUP_OS_INFO, 0, "BareMetal");
 #endif

@@ -14,6 +14,11 @@
       "recorder/core/va_config_template.h",
       "recorder/core/viewalyzer_cobs.c",
       "recorder/core/viewalyzer_cobs.h",
+      "recorder/embassy/Cargo.toml",
+      "recorder/embassy/README.md",
+      "recorder/embassy/VA_Adapter_Embassy.c",
+      "recorder/embassy/VA_EmbassyConfig.h",
+      "recorder/embassy/src/lib.rs",
       "recorder/freertos/README.md",
       "recorder/freertos/VA_Adapter_FreeRTOS.c",
       "recorder/freertos/VA_Adapter_FreeRTOS.h",
@@ -45,10 +50,10 @@
   },
   "provenance": {
     "source_repo": "ViewAlyzer",
-    "source_rev": "0f3a8e1f76f18d8a52e4c78cd8b2dcbb8824b461",
-    "recorder_version": "1.4.0",
+    "source_rev": "f41b344708978b0cc7a7ff4e748e755cae8ee22c",
+    "recorder_version": "1.4.1",
     "wire_version": 2,
-    "content_hash": "sha256:08c850ecb908221e12364ffb4ff40316efa039fc7e9b2420dc910801cd94d77a"
+    "content_hash": "sha256:1f2145ecc8965a69cc78ba362cd1ff2ff84991ec19da0098e096400d5b019047"
   },
-  "rev": "18"
+  "rev": "19"
 }

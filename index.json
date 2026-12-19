@@ -19,9 +19,9 @@
       "id": "viewalyzer-recorder",
       "kind": "component",
       "name": "ViewAlyzer Recorder",
-      "rev": "18",
+      "rev": "19",
       "manifest": "viewalyzer-recorder/manifest.json",
-      "hash": "sha256:08c850ecb908221e12364ffb4ff40316efa039fc7e9b2420dc910801cd94d77a"
+      "hash": "sha256:1f2145ecc8965a69cc78ba362cd1ff2ff84991ec19da0098e096400d5b019047"
     },
     {
       "id": "trace-support",

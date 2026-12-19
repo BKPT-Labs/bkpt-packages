@@ -70,16 +70,17 @@
 
 /* ── RTOS selection ────────────────────────────────────────────────── */
 
-#define VA_RTOS_NONE     0            /* Bare metal: user traces / ISR logging only */
+#define VA_RTOS_NONE     0
 #define VA_RTOS_FREERTOS 1
 #define VA_RTOS_ZEPHYR   2
-#define VA_RTOS_THREADX  3            /* ThreadX 6.4 / 6.5 single-core */
-#define VA_RTOS_RTX5     4            /* Arm CMSIS-RTX 5.9.1 single-core */
+#define VA_RTOS_THREADX  3
+#define VA_RTOS_RTX5     4
+#define VA_RTOS_EMBASSY  5
 
 #ifndef VA_RTOS_SELECT
 #define VA_RTOS_SELECT VA_RTOS_NONE
 #endif
-#if (VA_RTOS_SELECT < VA_RTOS_NONE) || (VA_RTOS_SELECT > VA_RTOS_RTX5)
+#if (VA_RTOS_SELECT < VA_RTOS_NONE) || (VA_RTOS_SELECT > VA_RTOS_EMBASSY)
 #error "ViewAlyzer: unsupported VA_RTOS_SELECT"
 #endif
 
