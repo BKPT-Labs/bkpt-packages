@@ -1,5 +1,14 @@
 # Trace source clocks
 
+Revision 19 adds things that older consumers can ignore. `history` names, for
+each core of a chip, the clocks, the input of the funnel and the memory for the
+record of its instructions (ETM). `only_for` marks a step that is needed for a record
+in RAM only. `no_effect` marks a step that writes to a part that the chip does not have
+or to a word that is read-only, with the proof. A consumer that checks its writes leaves
+such a step out. The steps of `stm32h5` go through AP0 now, because AP1 reads the
+DBGMCU words as zero while the core sleeps (measured on an STM32H503).
+In BKPT-Toolkit this file is called `target-catalog.json`.
+
 Revision 18 adds two things that older consumers can ignore. `debug_during_sleep`
 names, for each chip, the bits that keep its memories readable for a debugger while
 the program sleeps. Only chips with a measurement have an entry: without these bits

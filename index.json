@@ -27,7 +27,7 @@
       "id": "trace-support",
       "kind": "component",
       "name": "Trace Support",
-      "rev": "4",
+      "rev": "5",
       "manifest": "trace-support/manifest.json"
     }
   ]
