@@ -2,13 +2,14 @@
   "$schema": "https://opendatasheet.org/schema/v0.1/trace-support.schema.json",
   "spec_version": "0.1",
   "type": "trace-support",
-  "rev": 17,
-  "updated_utc": "2026-09-29",
+  "rev": 18,
+  "updated_utc": "2026-12-26",
   "comment": "CANONICAL debugger-side trace bring-up catalog (bkpt-packages/trace-support). Consumers bundle a snapshot at build/dev time (the ViewAlyzer app never fetches at runtime; a future app fetch would come from this repo). Offline user override: <userAppData>/ViewAlyzer/trace-support.json (same shape). Rows group parts sharing a vendor debug-domain map. Device ID allowlists identify the known parts in each group; an arbitrary nonzero value at the same address is not sufficient vendor identification. Unknown IDs require catalog validation before vendor-specific initialization is enabled. Its init ops then run through a read-modify-write interpreter: {addr, set} = write literal, {addr, or} = OR bits in, {addr, insert, mask} = (old & ~mask) | (insert & mask). The token $prescaler normally resolves to (cpu-clock-hz / swo-freq-hz) - 1. A row-level swo_clock_div makes both the probe receiver and $prescaler use cpu-clock-hz / swo_clock_div; an individual op may override that with src-clock-div. tpiu:false means the row replaces the standard ARM TPIU programming (parts with their own SWO block). Optional per-row keys: onchip = the vacore_capture --probeless profile token for the family (Auto chip selection in the on-chip trace flow; absent = generic discovery), note = a one-line caveat logged when the row matches (for example: SWO bring-up not catalogued for this family yet). Rows are probed IN ORDER and the first match wins; keep more specific layouts before broader groups.",
   "devices": [
     {
       "name": "stm32h723",
       "match": {
+        "rom": {"designer": "0x020"},
         "idcode_addr": "0x5C001000",
         "ap": 0,
         "dev_id": [
@@ -113,6 +114,7 @@
     {
       "name": "stm32h7",
       "match": {
+        "rom": {"designer": "0x020", "parts": ["0x450", "0x480"]},
         "idcode_addr": "0x5C001000",
         "dev_id": [
           "0x450",
@@ -182,6 +184,7 @@
     {
       "name": "stm32h7rs",
       "match": {
+        "rom": {"designer": "0x020"},
         "idcode_addr": "0x5C001000",
         "dev_id": [
           "0x485"
@@ -287,6 +290,7 @@
     {
       "name": "stm32n6",
       "match": {
+        "rom": {"designer": "0x020"},
         "idcode_addr": "0x44001000",
         "ap": 0,
         "dev_id": [
@@ -446,6 +450,7 @@
     {
       "name": "stm32c5",
       "match": {
+        "rom": {"designer": "0x020"},
         "ap": 0,
         "idcode_addr": "0x44024000",
         "dev_id": ["0x44E"],
@@ -465,6 +470,7 @@
     {
       "name": "stm32h5",
       "match": {
+        "rom": {"designer": "0x020"},
         "idcode_addr": "0x44024000",
         "dev_id": [
           "0x474",
@@ -485,6 +491,7 @@
     {
       "name": "stm32-tz-m33 (U3/U5/L5/WBA)",
       "match": {
+        "rom": {"designer": "0x020"},
         "idcode_addr": "0xE0044000",
         "dev_id": ["0x454", "0x455", "0x472", "0x476", "0x481", "0x482", "0x492", "0x4B0"],
         "comment": "DBGMCU for U3/U5/L5/WBA; H5 uses its own row. IDs from ST's STM32CubeCLT 1.19.0 Programmer Data_Base device records: U3=454, U535/545=455, L5=472, U5F/G=476, U59/A=481, U575/585=482, WBA5=492, WBA6=4B0. Never match an arbitrary nonzero word: RW612 reads 0x003 at this address on the bench. Unknown IDs require catalog validation; they retain generic Cortex-M debugging."
@@ -502,6 +509,7 @@
     {
       "name": "stm32-classic",
       "match": {
+        "rom": {"designer": "0x020"},
         "idcode_addr": "0xE0042000",
         "dev_id": [
           "0x410", "0x411", "0x412", "0x413", "0x414", "0x415", "0x416", "0x417", "0x418", "0x419",
@@ -523,6 +531,65 @@
         }
       ],
       "onchip": "generic"
+    },
+    {
+      "name": "stm32g5",
+      "match": {
+        "rom": {"designer": "0x020"},
+        "idcode_addr": "0x44026000",
+        "dev_id": ["0x44A"],
+        "comment": "ST STM32G5 DFP stm32g564xx.h: STM32G5_DEVICE_ID 0x44A, DBGMCU at AHB3 + 0x6000 (0x44026000, not 0x44024000 as on H5 and C5). The ROM table of a NUCLEO-G564RE has the part 0x44A too (read 2026-12-25). The registers themselves were not read yet, so SWO on this chip is documented but not measured."
+      },
+      "tpiu": true,
+      "onchip": "generic",
+      "init": [
+        {
+          "addr": "0x44026004",
+          "or": "0x00000036",
+          "comment": "DBGMCU_CR: TRACE_EN bit 5, TRACE_IOEN bit 4, DBG_STOP/STANDBY bits 1/2 (stm32g564xx.h), TRACE_MODE stays 00 for async SWO."
+        }
+      ]
+    }
+  ],
+  "debug_during_sleep": [
+    {
+      "name": "stm32f103",
+      "match": {
+        "rom": {"designer": "0x020", "parts": ["0x410"]},
+        "idcode_addr": "0xE0042000",
+        "dev_id": ["0x410"]
+      },
+      "init": [
+        {"addr": "0xE0042004", "or": "0x00000001", "comment": "DBGMCU_CR.DBG_SLEEP"},
+        {"addr": "0x40021014", "or": "0x00000001", "comment": "RCC_AHBENR.DMA1EN"}
+      ],
+      "comment": "Measured 2026-12-24 on STM32F103RB: while the core sleeps, reads of flash, RAM and RCC give wrong values without an error. With the clock of the DMA on, not one was wrong."
+    },
+    {
+      "name": "stm32f42x-f43x-f446",
+      "match": {
+        "rom": {"designer": "0x020", "parts": ["0x411"]},
+        "idcode_addr": "0xE0042000",
+        "dev_id": ["0x419", "0x421"]
+      },
+      "init": [
+        {"addr": "0xE0042004", "or": "0x00000001", "comment": "DBGMCU_CR.DBG_SLEEP"},
+        {"addr": "0x40023830", "or": "0x00200000", "comment": "RCC_AHB1ENR.DMA1EN"}
+      ],
+      "comment": "Measured 2026-12-24 on STM32F439ZI and STM32F446RE, as for stm32f103."
+    },
+    {
+      "name": "stm32l475-l486",
+      "match": {
+        "rom": {"designer": "0x020", "parts": ["0x415"]},
+        "idcode_addr": "0xE0042000",
+        "dev_id": ["0x415"]
+      },
+      "init": [
+        {"addr": "0xE0042004", "or": "0x00000001", "comment": "DBGMCU_CR.DBG_SLEEP"},
+        {"addr": "0x40021048", "or": "0x00000001", "comment": "RCC_AHB1ENR.DMA1EN"}
+      ],
+      "comment": "Measured 2026-12-24 on STM32L476RG, as for stm32f103."
     }
   ],
   "debug_profiles": {

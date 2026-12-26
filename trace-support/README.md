@@ -1,5 +1,15 @@
 # Trace source clocks
 
+Revision 18 adds two things that older consumers can ignore. `debug_during_sleep`
+names, for each chip, the bits that keep its memories readable for a debugger while
+the program sleeps. Only chips with a measurement have an entry: without these bits
+they answer such reads with wrong bytes and no error. The `rom` match of a trace
+row names the designer of the chip, because two vendors can use the same number and
+the same address. There is one new trace row, `stm32g5`
+(device ID `0x44A` at `0x44026000`, trace pins through `0x44026004`). It comes from
+ST's device header and is not measured yet, and it is the last row, so other chips are
+not asked for its address first.
+
 Revision 17 adds the STM32H72x/H73x debug profile (ROM part `0x483`, M7 on
 AP0) and read-only guards for its clock-gated D1 debug ROM and SWO on AP2.
 Discovery defers them when their clock bits are clear or unreadable. A confirmed
