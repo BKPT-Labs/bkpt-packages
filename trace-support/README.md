@@ -1,5 +1,45 @@
 # Trace source clocks
 
+Revisions 20 to 23 add three things and move one.
+
+- `boards` names a board whose way to its cores cannot be read from the wires, with
+  the `links` to search and the only addresses of the `bus` that answer. `history`
+  of a board gives the places of its trace encoder and its memory. The first two are
+  the two FPGA designs of the AMD SCU35.
+- `hides_core` in `debug_during_sleep` marks a chip whose core cannot be read at all
+  while it sleeps, until the bits in `init` are set. `idcode_port` and `port` name
+  the port for an address. `may_be_missing` marks a bit that not each chip of the row
+  has. `hangs_during_sleep` lists addresses that must not be read through the port of
+  a sleeping core, because the port does not come back before a reset. `read_through`
+  names another port for them.
+- The steps of the STM32H72x/H73x row for its debug block go through AP2 at `0xE00Exxxx`
+  now, and those for GPIOB through AP1, because the port of the core cannot reach them
+  while the core sleeps.
+
+A consumer has to read the clock registers through the `port` that `src-clock` names, and not
+through the port of the step. Without this the H72x/H73x row does not work from revision 22 on.
+The ViewAlyzer app has revision 16 and uses the port of the step, so it needs this change
+together with the newer catalog.
+
+Revision 19 adds things that older consumers can ignore. `history` names, for
+each core of a chip, the clocks, the input of the funnel and the memory for the
+record of its instructions (ETM). `only_for` marks a step that is needed for a record
+in RAM only. `no_effect` marks a step that writes to a part that the chip does not have
+or to a word that is read-only, with the proof. A consumer that checks its writes leaves
+such a step out. The steps of `stm32h5` go through AP0 now, because AP1 reads the
+DBGMCU words as zero while the core sleeps (measured on an STM32H503).
+In BKPT-Toolkit this file is called `target-catalog.json`.
+
+Revision 18 adds two things that older consumers can ignore. `debug_during_sleep`
+names, for each chip, the bits that keep its memories readable for a debugger while
+the program sleeps. Only chips with a measurement have an entry: without these bits
+they answer such reads with wrong bytes and no error. The `rom` match of a trace
+row names the designer of the chip, because two vendors can use the same number and
+the same address. There is one new trace row, `stm32g5`
+(device ID `0x44A` at `0x44026000`, trace pins through `0x44026004`). It comes from
+ST's device header and is not measured yet, and it is the last row, so other chips are
+not asked for its address first.
+
 Revision 17 adds the STM32H72x/H73x debug profile (ROM part `0x483`, M7 on
 AP0) and read-only guards for its clock-gated D1 debug ROM and SWO on AP2.
 Discovery defers them when their clock bits are clear or unreadable. A confirmed

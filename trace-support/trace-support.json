@@ -2,13 +2,14 @@
   "$schema": "https://opendatasheet.org/schema/v0.1/trace-support.schema.json",
   "spec_version": "0.1",
   "type": "trace-support",
-  "rev": 17,
-  "updated_utc": "2026-09-29",
+  "rev": 24,
+  "updated_utc": "2026-12-29",
   "comment": "CANONICAL debugger-side trace bring-up catalog (bkpt-packages/trace-support). Consumers bundle a snapshot at build/dev time (the ViewAlyzer app never fetches at runtime; a future app fetch would come from this repo). Offline user override: <userAppData>/ViewAlyzer/trace-support.json (same shape). Rows group parts sharing a vendor debug-domain map. Device ID allowlists identify the known parts in each group; an arbitrary nonzero value at the same address is not sufficient vendor identification. Unknown IDs require catalog validation before vendor-specific initialization is enabled. Its init ops then run through a read-modify-write interpreter: {addr, set} = write literal, {addr, or} = OR bits in, {addr, insert, mask} = (old & ~mask) | (insert & mask). The token $prescaler normally resolves to (cpu-clock-hz / swo-freq-hz) - 1. A row-level swo_clock_div makes both the probe receiver and $prescaler use cpu-clock-hz / swo_clock_div; an individual op may override that with src-clock-div. tpiu:false means the row replaces the standard ARM TPIU programming (parts with their own SWO block). Optional per-row keys: onchip = the vacore_capture --probeless profile token for the family (Auto chip selection in the on-chip trace flow; absent = generic discovery), note = a one-line caveat logged when the row matches (for example: SWO bring-up not catalogued for this family yet). Rows are probed IN ORDER and the first match wins; keep more specific layouts before broader groups.",
   "devices": [
     {
       "name": "stm32h723",
       "match": {
+        "rom": {"designer": "0x020"},
         "idcode_addr": "0x5C001000",
         "ap": 0,
         "dev_id": [
@@ -28,8 +29,8 @@
         ],
         "access_prep": [
           {
-            "ap": 0,
-            "addr": "0x5C001004",
+            "ap": 2,
+            "addr": "0xE00E1004",
             "or": "0x00700000",
             "readback_mask": "0x00700000",
             "readback_value": "0x00700000",
@@ -49,31 +50,38 @@
       "tpiu": false,
       "init": [
         {
-          "addr": "0x5C001004",
+          "ap": 2,
+          "addr": "0xE00E1004",
           "or": "0x00700000",
           "comment": "DBGMCU_CR: D1/D3 debug clocks + trace clock enable"
         },
         {
-          "addr": "0x5C004FB0",
+          "ap": 2,
+          "addr": "0xE00E4FB0",
+          "no_effect": "The ROM tables of the chip (0xE00E0000) mark 0xE00E4000 as absent and its identity registers read zero (NUCLEO-H723ZG, 2026-12-26).",
           "set": "0xC5ACCE55",
           "comment": "SWTF LAR unlock"
         },
         {
-          "addr": "0x5C003FB0",
+          "ap": 2,
+          "addr": "0xE00E3FB0",
           "set": "0xC5ACCE55",
           "comment": "SWO LAR unlock"
         },
         {
-          "addr": "0x5C0030F0",
+          "ap": 2,
+          "addr": "0xE00E30F0",
           "set": "0x00000002",
           "comment": "SWO SPPR: async NRZ (replaces the standard TPIU block)"
         },
         {
-          "addr": "0x5C003010",
+          "ap": 2,
+          "addr": "0xE00E3010",
           "insert": "$prescaler",
           "mask": "0x00000FFF",
           "src-clock": {
             "kind": "stm32h7-rcc",
+            "port": "apv1:1",
             "cfgr": "0x58024410",
             "d1cfgr": "0x58024418",
             "pllcfgr": "0x5802442C",
@@ -82,7 +90,9 @@
           "comment": "SWO CODR: traceclkin/core follows RCC SWS, D1CPRE and PLL1 P/R; requires stm32h7-rcc clock-model support."
         },
         {
-          "addr": "0x5C004000",
+          "ap": 2,
+          "addr": "0xE00E4000",
+          "no_effect": "The ROM tables of the chip (0xE00E0000) mark 0xE00E4000 as absent and its identity registers read zero (NUCLEO-H723ZG, 2026-12-26).",
           "or": "0x00000001",
           "comment": "SWTF CTRL: enable funnel slave 0 (ITM)"
         },
@@ -92,17 +102,20 @@
           "comment": "RCC AHB4ENR: GPIOB clock (SWO pin = PB3)"
         },
         {
+          "ap": 1,
           "addr": "0x58020400",
           "insert": "0x00000080",
           "mask": "0x000000C0",
           "comment": "GPIOB MODER: PB3 alternate function"
         },
         {
+          "ap": 1,
           "addr": "0x58020408",
           "or": "0x000000C0",
           "comment": "GPIOB OSPEEDR: PB3 very high speed"
         },
         {
+          "ap": 1,
           "addr": "0x58020420",
           "insert": "0x00000000",
           "mask": "0x0000F000",
@@ -113,6 +126,7 @@
     {
       "name": "stm32h7",
       "match": {
+        "rom": {"designer": "0x020", "parts": ["0x450", "0x480"]},
         "idcode_addr": "0x5C001000",
         "dev_id": [
           "0x450",
@@ -182,6 +196,7 @@
     {
       "name": "stm32h7rs",
       "match": {
+        "rom": {"designer": "0x020"},
         "idcode_addr": "0x5C001000",
         "dev_id": [
           "0x485"
@@ -229,6 +244,7 @@
         },
         {
           "addr": "0x5C004FB0",
+          "no_effect": "The ROM tables of the chip (0xE00E0000) mark 0xE00E4000 as absent and its identity registers read zero (NUCLEO-H7S3L8, 2026-12-26).",
           "set": "0xC5ACCE55",
           "comment": "SWTF LAR unlock"
         },
@@ -251,6 +267,7 @@
         },
         {
           "addr": "0x5C004000",
+          "no_effect": "The ROM tables of the chip (0xE00E0000) mark 0xE00E4000 as absent and its identity registers read zero (NUCLEO-H7S3L8, 2026-12-26).",
           "or": "0x00000001",
           "comment": "SWTF CTRL: enable the direct ITM input"
         },
@@ -287,6 +304,7 @@
     {
       "name": "stm32n6",
       "match": {
+        "rom": {"designer": "0x020"},
         "idcode_addr": "0x44001000",
         "ap": 0,
         "dev_id": [
@@ -310,6 +328,7 @@
             "set": "0x00000310",
             "readback_mask": "0x00000310",
             "readback_value": "0x00000310",
+            "only_for": "etr",
             "comment": "RIFSC RIMC_ATTR0: ETR master 0 needs MCID1|MSEC|MPRIV or AXI writes are acknowledged and silently discarded."
           }
         ],
@@ -429,6 +448,7 @@
         },
         {
           "addr": "0xE008A304",
+          "no_effect": "FFCR of this block is read-only and reads zero (DDI0314H table 11-1; STM32N6570-DK, 2026-12-26).",
           "set": "0x00000100",
           "comment": "SWO FFCR: no formatting (raw ITM stream), TrigIn passthrough"
         },
@@ -446,6 +466,7 @@
     {
       "name": "stm32c5",
       "match": {
+        "rom": {"designer": "0x020"},
         "ap": 0,
         "idcode_addr": "0x44024000",
         "dev_id": ["0x44E"],
@@ -465,18 +486,20 @@
     {
       "name": "stm32h5",
       "match": {
+        "rom": {"designer": "0x020"},
         "idcode_addr": "0x44024000",
         "dev_id": [
           "0x474",
           "0x484"
         ],
-        "comment": "DBGMCU as seen from the Cortex-M33 core AP (AP1 on H5); AP0 aliases it at 0xE0044000 but the products program through the core AP. dev_id 0x474 = H503 (verified on the rack 2026-08-28: IDCODE 0x10036474), 0x484 = H56x/H573."
+        "comment": "DBGMCU as seen from the Cortex-M33 core AP (AP1 on H5); AP0 has it at 0x44024000 and at 0xE0044000. While the core sleeps, AP1 reads zero for these registers (measured on H503 2026-12-26), so the writes go through AP0. dev_id 0x474 = H503 (verified on the rack 2026-08-28: IDCODE 0x10036474), 0x484 = H56x/H573."
       },
       "tpiu": true,
       "onchip": "generic",
       "init": [
         {
           "addr": "0x44024004",
+          "ap": 0,
           "or": "0x00000036",
           "comment": "DBGMCU_CR: TRACE_EN + TRACE_IOEN + DBG_STOP/STANDBY, TRACE_MODE=00 async SWO (same bit layout as the U5/L5 generation; RM0492 DBGMCU_CR). Without TRACE_EN the TPIU is absent from the bus."
         }
@@ -485,6 +508,7 @@
     {
       "name": "stm32-tz-m33 (U3/U5/L5/WBA)",
       "match": {
+        "rom": {"designer": "0x020"},
         "idcode_addr": "0xE0044000",
         "dev_id": ["0x454", "0x455", "0x472", "0x476", "0x481", "0x482", "0x492", "0x4B0"],
         "comment": "DBGMCU for U3/U5/L5/WBA; H5 uses its own row. IDs from ST's STM32CubeCLT 1.19.0 Programmer Data_Base device records: U3=454, U535/545=455, L5=472, U5F/G=476, U59/A=481, U575/585=482, WBA5=492, WBA6=4B0. Never match an arbitrary nonzero word: RW612 reads 0x003 at this address on the bench. Unknown IDs require catalog validation; they retain generic Cortex-M debugging."
@@ -502,6 +526,7 @@
     {
       "name": "stm32-classic",
       "match": {
+        "rom": {"designer": "0x020"},
         "idcode_addr": "0xE0042000",
         "dev_id": [
           "0x410", "0x411", "0x412", "0x413", "0x414", "0x415", "0x416", "0x417", "0x418", "0x419",
@@ -523,6 +548,227 @@
         }
       ],
       "onchip": "generic"
+    },
+    {
+      "name": "stm32g5",
+      "match": {
+        "rom": {"designer": "0x020"},
+        "idcode_addr": "0x44026000",
+        "dev_id": ["0x44A"],
+        "comment": "ST STM32G5 DFP stm32g564xx.h: STM32G5_DEVICE_ID 0x44A, DBGMCU at AHB3 + 0x6000 (0x44026000, not 0x44024000 as on H5 and C5). The ROM table of a NUCLEO-G564RE has the part 0x44A too (read 2026-12-25). The registers themselves were not read yet, so SWO on this chip is documented but not measured."
+      },
+      "tpiu": true,
+      "onchip": "generic",
+      "init": [
+        {
+          "addr": "0x44026004",
+          "or": "0x00000036",
+          "comment": "DBGMCU_CR: TRACE_EN bit 5, TRACE_IOEN bit 4, DBG_STOP/STANDBY bits 1/2 (stm32g564xx.h), TRACE_MODE stays 00 for async SWO."
+        }
+      ]
+    }
+  ],
+  "debug_during_sleep": [
+    {
+      "name": "stm32f103",
+      "match": {
+        "rom": {"designer": "0x020", "parts": ["0x410"]},
+        "idcode_addr": "0xE0042000",
+        "dev_id": ["0x410"]
+      },
+      "init": [
+        {"addr": "0xE0042004", "or": "0x00000001", "comment": "DBGMCU_CR.DBG_SLEEP"},
+        {"addr": "0x40021014", "or": "0x00000001", "comment": "RCC_AHBENR.DMA1EN"}
+      ],
+      "comment": "Measured 2026-12-24 on STM32F103RB: while the core sleeps, reads of flash, RAM and RCC give wrong values without an error. With the clock of the DMA on, not one was wrong."
+    },
+    {
+      "name": "stm32f42x-f43x-f446",
+      "match": {
+        "rom": {"designer": "0x020", "parts": ["0x411"]},
+        "idcode_addr": "0xE0042000",
+        "dev_id": ["0x419", "0x421"]
+      },
+      "init": [
+        {"addr": "0xE0042004", "or": "0x00000001", "comment": "DBGMCU_CR.DBG_SLEEP"},
+        {"addr": "0x40023830", "or": "0x00200000", "comment": "RCC_AHB1ENR.DMA1EN"}
+      ],
+      "comment": "Measured 2026-12-24 on STM32F439ZI and STM32F446RE, as for stm32f103."
+    },
+    {
+      "name": "stm32l475-l486",
+      "match": {
+        "rom": {"designer": "0x020", "parts": ["0x415"]},
+        "idcode_addr": "0xE0042000",
+        "dev_id": ["0x415"]
+      },
+      "init": [
+        {"addr": "0xE0042004", "or": "0x00000001", "comment": "DBGMCU_CR.DBG_SLEEP"},
+        {"addr": "0x40021048", "or": "0x00000001", "comment": "RCC_AHB1ENR.DMA1EN"}
+      ],
+      "comment": "Measured 2026-12-24 on STM32L476RG, as for stm32f103."
+    },
+    {
+      "name": "stm32f76x-f77x",
+      "hides_core": true,
+      "match": {
+        "rom": {"designer": "0x020", "parts": ["0x451"]},
+        "idcode_addr": "0xE0042000",
+        "dev_id": ["0x451"]
+      },
+      "init": [
+        {"addr": "0xE0042004", "or": "0x00000001", "comment": "DBGMCU_CR.DBG_SLEEP"}
+      ],
+      "comment": "Measured 2026-12-28 on STM32F767ZI: while the core sleeps, each read brings the word before once more, also from registers of the core and from its table, and each write is lost. With this bit alone, 1800 of 1800 reads were right. A reset of the system does not clear it."
+    },
+    {
+      "name": "stm32h74x-h75x",
+      "hides_core": true,
+      "match": {
+        "rom": {"designer": "0x020", "parts": ["0x450"]},
+        "idcode_addr": "0xE00E1000",
+        "idcode_port": "apv1:2",
+        "dev_id": ["0x450"]
+      },
+      "init": [
+        {"port": "apv1:2", "addr": "0xE00E1004", "or": "0x00000001", "comment": "DBGMCU_CR.DBG_SLEEPD1"},
+        {"port": "apv1:2", "addr": "0xE00E1004", "or": "0x00000008", "comment": "DBGMCU_CR.DBG_SLEEPD2", "may_be_missing": "STM32H742, H743, H750 and H753 have the same number and only one core"}
+      ],
+      "comment": "Measured 2026-12-28 on STM32H747XI, as for stm32f76x-f77x, for both cores, each with its own bit. The port beside the cores answers while they sleep."
+    },
+    {
+      "name": "stm32h72x-h73x",
+      "hides_core": true,
+      "match": {
+        "rom": {"designer": "0x020", "parts": ["0x483"]},
+        "idcode_addr": "0xE00E1000",
+        "idcode_port": "apv1:2",
+        "dev_id": ["0x483"]
+      },
+      "init": [
+        {"port": "apv1:2", "addr": "0xE00E1004", "or": "0x00000001", "comment": "DBGMCU_CR.DBG_SLEEPD1"}
+      ],
+      "hangs_during_sleep": [
+        {"from": "0x30000000", "to": "0x40000000"},
+        {"from": "0x50000000", "to": "0x58000000"},
+        {"from": "0x58000000", "to": "0x5C000000", "read_through": "apv1:1"},
+        {"from": "0x5C000000", "to": "0x60000000"}
+      ],
+      "comment": "Measured 2026-12-28 on STM32H723ZG, as for stm32h74x-h75x. While its core sleeps, an access through the port of the core to these addresses never ends (CSW.TrInProg stays 1), and only a reset of the chip brings the port back. STM32CubeProgrammer 2.23 in HOTPLUG mode does the same to it. The TCMs, 0x40000000 to 0x4FFFFFFF, and flash and AXI RAM that were in use since the reset are read right. AP1 reads the block at 0x58000000 the same (808 words of 32 units), also during sleep, and writes its pins, but RCC_AHB4ENR ignores a write from there. AP1 also reaches 0x38000000, but behind the data cache of the core, so nobody reads that through it."
+    },
+    {
+      "name": "stm32h7r-h7s",
+      "hides_core": true,
+      "match": {
+        "rom": {"designer": "0x020", "parts": ["0x485"]},
+        "idcode_addr": "0xE00E1000",
+        "idcode_port": "apv1:0",
+        "dev_id": ["0x485"]
+      },
+      "init": [
+        {"port": "apv1:0", "addr": "0xE00E1004", "or": "0x00000001", "comment": "DBGMCU_CR.DBG_SLEEP"}
+      ],
+      "comment": "Measured 2026-12-28 on STM32H7S3L8, as for stm32h74x-h75x. The core is behind port 1."
+    },
+    {
+      "name": "stm32h56x-h57x",
+      "match": {
+        "rom": {"designer": "0x020", "parts": ["0x484"]},
+        "idcode_addr": "0x44024000",
+        "idcode_port": "apv1:0",
+        "dev_id": ["0x484"]
+      },
+      "init": [
+        {"addr": "0x44020C88", "or": "0x00000001", "comment": "RCC_AHB1ENR.GPDMA1EN"}
+      ],
+      "comment": "Measured 2026-12-28 on STM32H563ZI: while the core sleeps, its registers are right and RAM is wrong without an error. With this clock on, not one read was wrong. The port beside the core tells the number of the chip at any time, and the one of the core reads zero there while it sleeps."
+    },
+    {
+      "name": "stm32h503",
+      "match": {
+        "rom": {"designer": "0x020", "parts": ["0x474"]},
+        "idcode_addr": "0x44024000",
+        "idcode_port": "apv1:0",
+        "dev_id": ["0x474"]
+      },
+      "init": [
+        {"addr": "0x44020C88", "or": "0x00000001", "comment": "RCC_AHB1ENR.GPDMA1EN"}
+      ],
+      "comment": "Measured 2026-12-28 on STM32H503RB, as for stm32h56x-h57x."
+    },
+    {
+      "name": "stm32c562",
+      "match": {
+        "rom": {"designer": "0x020", "parts": ["0x44e"]},
+        "idcode_addr": "0x44024000",
+        "idcode_port": "apv1:0",
+        "dev_id": ["0x44e"]
+      },
+      "init": [
+        {"addr": "0x44020C88", "or": "0x00000001", "comment": "RCC_AHB1ENR.LPDMA1EN"}
+      ],
+      "comment": "Measured 2026-12-28 on STM32C562RE, as for stm32h56x-h57x: the block of RAM from 0x20010000 on was wrong. DBGMCU_CR.DBG_SLEEP does not help."
+    },
+    {
+      "name": "stm32u575-u585",
+      "match": {
+        "rom": {"designer": "0x020", "parts": ["0x482"]},
+        "idcode_addr": "0xE0044000",
+        "dev_id": ["0x482"]
+      },
+      "init": [
+        {"addr": "0x46020C88", "or": "0x00000001", "comment": "RCC_AHB1ENR.GPDMA1EN"}
+      ],
+      "comment": "Measured 2026-12-28 on STM32U575ZI-Q, as for stm32h56x-h57x."
+    },
+    {
+      "name": "stm32u375-u385",
+      "match": {
+        "rom": {"designer": "0x020", "parts": ["0x454"]},
+        "idcode_addr": "0xE0044000",
+        "dev_id": ["0x454"]
+      },
+      "init": [
+        {"addr": "0x40030C88", "or": "0x00000001", "comment": "RCC_AHB1ENR1.GPDMA1EN"}
+      ],
+      "comment": "Measured 2026-12-29 on STM32U385RG-Q: 137 of 360 running reads of flash and of RAM at 0x20020000 were wrong without the bit, none with it. RAM at 0x20030000 was right in both cases."
+    }
+  ],
+  "boards": [
+    {
+      "name": "amd-scu35",
+      "label": "AMD SCU35, a MicroBlaze V with its trace",
+      "product": "SCU35",
+      "links": ["jtag:0/tunnel:amd-user2"],
+      "bus": {
+        "known_by": {"bscanid": {"mask": "0xFFFFFFFF", "value": "0x04900601"}},
+        "ranges": [
+          {"first": "0xA000", "last": "0xA07F"},
+          {"first": "0xB000", "last": "0xB07F"}
+        ],
+        "reason": "On an SCU35 a read of an address where nothing answers never ended, and only loading the FPGA again helped (measured 2026-10-09)"
+      },
+      "history": {
+        "schema": 1,
+        "cores": [
+          {"core": "jtag:0/tunnel:amd-user2/dtm/dm:0/hart:0", "source": "0xA000", "stores": ["0xB000"]}
+        ]
+      },
+      "sources": ["UG1629: the trace encoder of the first processor and its memory are at 0x8000 + 0x2000 and 0x8000 + 0x3000"],
+      "comment": "The bus of this debug module leads to the trace units only, and not to the memory of the program. The ranges are the registers that BKPT uses and that were read on the board."
+    },
+    {
+      "name": "amd-scu35-dbgmem",
+      "label": "AMD SCU35, a MicroBlaze V whose memory can be read while it runs",
+      "product": "SCU35",
+      "links": ["jtag:0/tunnel:amd-user2"],
+      "bus": {
+        "known_by": {"bscanid": {"mask": "0xFFFFFFFF", "value": "0x04900601"}},
+        "ranges": [{"first": "0x20000", "last": "0x27FFF"}],
+        "reason": "On an SCU35 a read of an address where nothing answers never ended, and only loading the FPGA again helped (measured 2026-10-09)"
+      },
+      "sources": ["The design is made with C_DBG_MEM_ACCESS=1. Reads of the data memory while the hart runs were measured on 2026-10-10"],
+      "comment": "This design has no way to the trace units, and a read of them blocks the bus. Nothing that can be read tells the two designs apart."
     }
   ],
   "debug_profiles": {
@@ -807,6 +1053,56 @@
             "https://www.st.com/resource/en/reference_manual/rm0399-stm32h745755-and-stm32h747757-advanced-armbased-32bit-mcus-stmicroelectronics.pdf#page=3341"
           ],
           "comment": "RM0399 sections 63.4, 63.5.1 and 63.5.8: APB-AP2 uses debug aliases 0xE00Exxxx, not the CPU-visible 0x5C00xxxx map. SWTF input 0 is M7 and input 1 is M4. Raw SWO has no formatter or source identity; exactly one input may be selected. Its clock is the M7 clock."
+        },
+        "history": {
+          "schema": 1,
+          "init": [
+            {
+              "ap": 2,
+              "address": "0xE00E1004",
+              "mask": "0x00700000",
+              "value": "0x00700000"
+            }
+          ],
+          "funnel": {
+            "ap": 2,
+            "address": "0xE00F3000"
+          },
+          "buffer": {
+            "ap": 2,
+            "address": "0xE00F4000"
+          },
+          "cores": [
+            {
+              "id": "cm7",
+              "input": 0
+            },
+            {
+              "id": "cm4",
+              "input": 2
+            }
+          ],
+          "trigger": {
+            "ap": 2,
+            "address": "0xE00F1000",
+            "output": 3,
+            "cores": [
+              {
+                "id": "cm4",
+                "address": "0xE0043000",
+                "first_input": 1
+              }
+            ],
+            "sources": [
+              "Measured on a NUCLEO-H755ZI-Q (2026-12-26): output 3 of the system CTI stops the ETF, and DWT comparator n of the Cortex-M4 arrives at input n+1 of the CTI beside that core. The table of recommended connections in DDI0440C A.1 says otherwise."
+            ],
+            "comment": "The ETM of the Cortex-M7 tells the ETF by itself (TRCEVENTCTL1R.ATB), so it needs no entry. A signal from the CTI beside the Cortex-M7 did not arrive at the ETF, and nobody knows why."
+          },
+          "verification": "bkpt-nucleo-h755zi-q-etf-2026-12-26",
+          "sources": [
+            "Measured on a NUCLEO-H755ZI-Q: with only one funnel input open at a time, input 0 carried the trace ID of the M7's ETM and input 2 the one of the M4's ETM."
+          ],
+          "comment": "Both cores record their instructions into one ETF, each with a trace ID of its own. The clocks are the ones that the discovery guards ask for."
         }
       }
     ]
