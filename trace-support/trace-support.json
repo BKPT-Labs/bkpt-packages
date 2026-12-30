@@ -2,8 +2,8 @@
   "$schema": "https://opendatasheet.org/schema/v0.1/trace-support.schema.json",
   "spec_version": "0.1",
   "type": "trace-support",
-  "rev": 24,
-  "updated_utc": "2026-12-29",
+  "rev": 25,
+  "updated_utc": "2026-12-30",
   "comment": "CANONICAL debugger-side trace bring-up catalog (bkpt-packages/trace-support). Consumers bundle a snapshot at build/dev time (the ViewAlyzer app never fetches at runtime; a future app fetch would come from this repo). Offline user override: <userAppData>/ViewAlyzer/trace-support.json (same shape). Rows group parts sharing a vendor debug-domain map. Device ID allowlists identify the known parts in each group; an arbitrary nonzero value at the same address is not sufficient vendor identification. Unknown IDs require catalog validation before vendor-specific initialization is enabled. Its init ops then run through a read-modify-write interpreter: {addr, set} = write literal, {addr, or} = OR bits in, {addr, insert, mask} = (old & ~mask) | (insert & mask). The token $prescaler normally resolves to (cpu-clock-hz / swo-freq-hz) - 1. A row-level swo_clock_div makes both the probe receiver and $prescaler use cpu-clock-hz / swo_clock_div; an individual op may override that with src-clock-div. tpiu:false means the row replaces the standard ARM TPIU programming (parts with their own SWO block). Optional per-row keys: onchip = the vacore_capture --probeless profile token for the family (Auto chip selection in the on-chip trace flow; absent = generic discovery), note = a one-line caveat logged when the row matches (for example: SWO bring-up not catalogued for this family yet). Rows are probed IN ORDER and the first match wins; keep more specific layouts before broader groups.",
   "devices": [
     {
@@ -607,6 +607,21 @@
         {"addr": "0x40021048", "or": "0x00000001", "comment": "RCC_AHB1ENR.DMA1EN"}
       ],
       "comment": "Measured 2026-12-24 on STM32L476RG, as for stm32f103."
+    },
+    {
+      "name": "stm32g47x-g48x",
+      "match": {
+        "rom": {"designer": "0x020", "parts": ["0x469"]},
+        "idcode_addr": "0xE0042000",
+        "dev_id": ["0x469"]
+      },
+      "init_always": [
+        {"addr": "0xE0042004", "or": "0x00000001", "comment": "DBGMCU_CR.DBG_SLEEP"}
+      ],
+      "init": [
+        {"addr": "0x40021048", "or": "0x00000001", "comment": "RCC_AHB1ENR.DMA1EN"}
+      ],
+      "comment": "Measured 2026-12-30 on STM32G474RE. Without DBG_SLEEP, the port of the core says WAIT during sleep until the probe gives up, and only a reset brings it back. With it, 133 of 135 reads of flash and 135 of 135 reads of RCC were wrong without an error. With the clock of the DMA on as well, none of 405 were."
     },
     {
       "name": "stm32f76x-f77x",
