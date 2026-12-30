@@ -1,5 +1,10 @@
 # Trace source clocks
 
+Revision 25 adds `init_always` to `debug_during_sleep`: bits that a session has to set also
+when nobody asked for memory during sleep, because the port of a sleeping core does not
+answer without them. The first chips with it are the STM32G47x/G48x. A consumer that does
+not know the list ignores it, and loses the session when such a chip sleeps for long.
+
 Revisions 20 to 23 add three things and move one.
 
 - `boards` names a board whose way to its cores cannot be read from the wires, with
